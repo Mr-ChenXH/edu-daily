@@ -227,6 +227,27 @@ NATIONAL_SOURCES = [
         "max": 10,
     },
     {
+        "name": "央广网·教育",
+        "url": "https://edu.cnr.cn/",
+        "base": "https://www.cnr.cn",
+        "link_re": r"/jy/(?:[a-z]+/)*\d{8}/t\d{8}_\d+\.shtml",
+        "max": 10,
+    },
+    {
+        "name": "中国教育在线",
+        "url": "https://news.eol.cn/",
+        "base": "https://news.eol.cn",
+        "link_re": r"/[a-z]+/\d{6}/t\d{8}_\d+\.shtml",
+        "max": 12,
+    },
+    {
+        "name": "新浪·教育",
+        "url": "https://edu.sina.com.cn/",
+        "base": "https://edu.sina.com.cn",
+        "link_re": r"edu\.sina\.com\.cn/[a-z]+/20\d{2}-\d{2}-\d{2}/doc-[a-z0-9]+\.shtml",
+        "max": 8,
+    },
+    {
         "name": "北京市教委",
         "url": "https://jw.beijing.gov.cn/",
         "base": "https://jw.beijing.gov.cn/",
