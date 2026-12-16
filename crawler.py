@@ -123,6 +123,10 @@ STAGE_CORE = re.compile(
     r"幼儿园|学前|幼教|幼小衔接|义务教育|基础教育|中小学|小学|初中|双减|课后服务"
 )
 
+# 地市教育局官网常见的非新闻条目（招标、招聘、公示等），一律丢弃
+NOISE_RE = re.compile(r"招标|中标|采购|询价|招聘|招考|面试|体检|公示|名单|成绩查询|"
+                      r"竞争性磋商|废标|流标|成交公告|结果公告|信访|值班表")
+
 STATIC_FEEDS = [
     ("新华网·教育", "http://rss.xinhuanet.com/rss/edu.xml"),
     ("中新网·国内", "http://www.chinanews.com/rss/china.xml"),
@@ -135,6 +139,7 @@ LOCAL_SOURCES = [
         "base": "https://jyt.jiangsu.gov.cn",
         "link_re": r"/art/\d{4}/\d{1,2}/\d{1,2}/[^\"']+?\.html",
         "max": 30,
+        "local": True,
     },
     {
         "name": "江苏教育新闻网",
@@ -142,6 +147,131 @@ LOCAL_SOURCES = [
         "base": "https://www.jsenews.com",
         "link_re": r"/news/[^\"']+?\.shtml",
         "max": 30,
+        "local": True,
+    },
+    {
+        "name": "南京教育",
+        "url": "http://edu.nanjing.gov.cn/",
+        "base": "http://edu.nanjing.gov.cn",
+        "link_re": r"/xwdt/[a-z]+/\d{6}/t\d{8}_\d+\.html",
+        "max": 12,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "扬中教育",
+        "url": "http://edu.yz.gov.cn/allStation/yzedu/www_yzedu_net/index.php",
+        "base": "http://edu.yz.gov.cn",
+        "link_re": r"/allStation/yzedu/www_yzedu_net/article\?id=\d+",
+        "max": 8,
+        # 链接不带日期，需要进正文页取发布时间
+        "meta": True,
+        "assume_basic": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "镇江教育",
+        "url": "https://jyj.zhenjiang.gov.cn/",
+        "base": "https://jyj.zhenjiang.gov.cn",
+        "link_re": r"/jyj/[a-z]+/\d{6}/[0-9a-f]{20,}\.shtml",
+        "max": 8,
+        "meta": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "泰州教育",
+        "url": "http://jyj.taizhou.gov.cn/",
+        "base": "http://jyj.taizhou.gov.cn",
+        "link_re": r"/xwzx/[a-z]+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 8,
+        "meta": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "淮安教育",
+        "url": "http://jyj.huaian.gov.cn/",
+        "base": "http://jyj.huaian.gov.cn",
+        "link_re": r"/jyxw/[a-z]+/content/\d+/[0-9a-zA-Z]+\.html",
+        "max": 8,
+        "meta": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "连云港教育",
+        "url": "http://jyj.lyg.gov.cn/",
+        "base": "http://jyj.lyg.gov.cn",
+        "link_re": r"/lygsjyj/[a-z]+/content/[0-9a-f\-]+\.html",
+        "max": 8,
+        "meta": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "宿迁教育",
+        "url": "http://jyj.suqian.gov.cn/",
+        "base": "http://jyj.suqian.gov.cn",
+        "link_re": r"/sjyj/[a-z]+/\d{6}/[0-9a-f]{20,}\.shtml",
+        "max": 8,
+        "meta": True,
+        "assume_basic": True,
+        "local": True,
+    },
+    {
+        "name": "上海教育",
+        "url": "https://edu.sh.gov.cn/",
+        "base": "https://edu.sh.gov.cn",
+        "link_re": r"/xwzx_[a-z]+/\d{8}/[0-9a-f]{20,}\.html",
+        "max": 10,
+        "assume_basic": True,
+    },
+    {
+        "name": "宁波教育",
+        "url": "http://jyj.ningbo.gov.cn/",
+        "base": "http://jyj.ningbo.gov.cn",
+        "link_re": r"/col/col\d+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 6,
+        "meta": True,
+        "assume_basic": True,
+    },
+    {
+        "name": "嘉兴教育",
+        "url": "https://jyj.jiaxing.gov.cn/",
+        "base": "https://jyj.jiaxing.gov.cn",
+        "link_re": r"/col/col\d+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 6,
+        "meta": True,
+        "assume_basic": True,
+    },
+    {
+        "name": "绍兴教育",
+        "url": "https://jyj.sx.gov.cn/",
+        "base": "https://jyj.sx.gov.cn",
+        "link_re": r"/col/col\d+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 6,
+        "meta": True,
+        "assume_basic": True,
+    },
+    {
+        "name": "金华教育",
+        "url": "http://jyj.jinhua.gov.cn/",
+        "base": "http://jyj.jinhua.gov.cn",
+        "link_re": r"/col/col\d+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 6,
+        "meta": True,
+        "assume_basic": True,
+    },
+    {
+        "name": "台州教育",
+        "url": "https://jyj.zjtz.gov.cn/",
+        "base": "https://jyj.zjtz.gov.cn",
+        "link_re": r"/col/col\d+/art/\d{4}/art_[0-9a-f]+\.html",
+        "max": 6,
+        "meta": True,
+        "assume_basic": True,
     },
 ]
 
@@ -894,6 +1024,11 @@ def date_from_url(url):
     m = re.search(r"/(20\d{2})[/\-](\d{1,2})[/\-](\d{1,2})/", url)   # /2026/12/15/
     if m:
         return "%04d-%02d-%02d" % (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.search(r"/(20\d{2})(\d{2})(\d{2})/", url)          # /20261207/
+    if m:
+        mo, d = int(m.group(2)), int(m.group(3))
+        if 1 <= mo <= 12 and 1 <= d <= 31:
+            return "%s-%02d-%02d" % (m.group(1), mo, d)
     m = re.search(r"/(20\d{2})(\d{2})/", url)                  # /202612/
     if m:
         return "%s-%s-01" % (m.group(1), m.group(2))
@@ -981,8 +1116,22 @@ def fetch_local_sources():
                 continue
             seen.add(link)
             pub_final = date_from_url(link) or ""
-            raw.append({"title": text, "link": link, "pub": pub_final,
-                        "desc": "", "img": "", "feed": src["name"], "local_region": REGION_NAME})
+            desc, img = "", ""
+            if src.get("meta"):
+                # 这类站点链接里没有日期，只能进正文页取发布时间；
+                # 取不到就丢弃，否则会被算成“今天”，污染当日归档
+                desc, img, meta_pub = fetch_article_meta(link)
+                if not meta_pub:
+                    continue
+                pub_final = meta_pub
+            if not pub_final:
+                continue   # 没有日期的一律不要，避免被算成“今天”
+            rec = {"title": text, "link": link, "pub": pub_final,
+                   "desc": desc, "img": img, "feed": src["name"],
+                   "assume_basic": src.get("assume_basic", False)}
+            if src.get("local"):
+                rec["local_region"] = REGION_NAME
+            raw.append(rec)
             got += 1
             if got >= src.get("max", 15):
                 break
@@ -1030,12 +1179,19 @@ def build_items(raw_items, run_dt):
 
         desc_plain = clean_text(r.get("desc", ""))
 
-        # 学段过滤：非基础教育（幼儿园/义务教育）的内容直接丢弃
-        if not stage_ok(title, desc_plain):
-            dropped_stage += 1
+        if NOISE_RE.search(title):
             continue
 
+        # 学段过滤：非基础教育（幼儿园/义务教育）的内容直接丢弃
+        if not stage_ok(title, desc_plain):
+            # 地市教育局官网本身以基础教育为主，标题没写学段时按基础教育处理
+            if not (r.get("assume_basic") and not STAGE_EXCLUDE.search(title + " " + desc_plain)):
+                dropped_stage += 1
+                continue
+
         cat = classify(title, desc_plain)
+        if not cat:
+            cat = "义务教育" if r.get("assume_basic") else None
         if not cat:
             continue
 
