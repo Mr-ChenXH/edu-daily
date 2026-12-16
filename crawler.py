@@ -51,9 +51,11 @@ import re
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
@@ -965,6 +967,8 @@ def build_items(raw_items, run_dt):
         link = (r.get("link") or "").split("#")[0].strip()
         if not title or not link.startswith("http"):
             continue
+        if "news.google.com" in link.lower():
+            continue  # Google 新闻跳转链在国内打不开，直接丢弃
 
         source = r.get("feed", "网络来源")
         m = re.search(r"\s[-—–]\s([^—–-]{2,16})$", title)
@@ -1061,6 +1065,68 @@ def merge_days(old_days, new_days, keep_days, run_dt, max_per_day):
     return {k: v for k, v in merged.items() if k >= cutoff}
 
 
+# ==================== 链接可用性校验 ====================
+
+GOOGLE_REDIRECT_HOSTS = ("news.google.com", "google.com/rss", "googleusercontent.com")
+
+
+class _LinkChecker(object):
+    """并发探测原文链接是否可打开，结果缓存在实例内，避免重复请求。"""
+
+    def __init__(self, timeout=8, workers=12):
+        self.timeout = timeout
+        self.workers = workers
+        self.cache = {}
+
+    def _one(self, url):
+        low = url.lower()
+        for bad in GOOGLE_REDIRECT_HOSTS:
+            if bad in low:
+                return False
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA,
+                "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+                "Accept-Language": "zh-CN,zh;q=0.9",
+                "Range": "bytes=0-4096",
+            })
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                return 200 <= getattr(r, "status", 200) < 400
+        except urllib.error.HTTPError as e:
+            # 部分站点对脚本返回 403/405/429，但浏览器里能正常打开，保留
+            return e.code in (401, 403, 405, 406, 429)
+        except Exception:  # noqa: BLE001  超时、DNS、SSL、连接重置等一律视为打不开
+            return False
+
+    def check(self, urls):
+        urls = [u for u in urls if u and u not in self.cache]
+        if urls:
+            with ThreadPoolExecutor(max_workers=self.workers) as pool:
+                futures = {pool.submit(self._one, u): u for u in urls}
+                for fut in as_completed(futures):
+                    self.cache[futures[fut]] = bool(fut.result())
+        return self.cache
+
+
+def verify_days(days, timeout=8, workers=12):
+    """丢掉打不开的原文链接（含 Google 新闻跳转链），并移除因此变空的日期。"""
+    urls = sorted({it.get("url") for d in days.values() for it in d.get("items", [])})
+    if not urls:
+        return days, 0
+    cache = _LinkChecker(timeout=timeout, workers=workers).check(urls)
+    dropped = 0
+    out = {}
+    for key, day in days.items():
+        keep = [it for it in day.get("items", []) if cache.get(it.get("url"))]
+        dropped += len(day.get("items", [])) - len(keep)
+        if keep:
+            day = dict(day)
+            day["items"] = keep
+            out[key] = day
+    print("  -- 链接校验：%d 个链接，丢弃 %d 条打不开的内容" % (len(urls), dropped))
+    return out, dropped
+
+
 # ==================== 输出 ====================
 
 def write_outputs(out_dir, days, run_dt, region_only):
@@ -1100,6 +1166,8 @@ def main():
     ap.add_argument("--max-per-day", type=int, default=24, help="每天最多条目数（默认 24）")
     ap.add_argument("--region-only", action="store_true", help="只保留江苏相关条目")
     ap.add_argument("--dry-run", action="store_true", help="只打印，不写文件")
+    ap.add_argument("--no-verify", action="store_true",
+                    help="跳过原文链接可用性校验（默认开启校验，丢掉打不开的链接）")
     args = ap.parse_args()
 
     run_dt = datetime.now(BJT)
@@ -1132,6 +1200,10 @@ def main():
             old_days = {}
 
     days = merge_days(old_days, new_days, args.days, run_dt, args.max_per_day)
+
+    if not args.no_verify and _flag("VERIFY_LINKS"):
+        days, _ = verify_days(days)
+
     for k in sorted(days.keys(), reverse=True):
         n_js = sum(1 for i in days[k]["items"] if i.get("region") == REGION_NAME)
         print("  [归档] %s（%s）：%d 条，江苏 %d 条"
