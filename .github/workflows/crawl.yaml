@@ -26,6 +26,7 @@ jobs:
           USE_BAIDU_NEWS: "0"    # 百度资讯易触发验证码
           USE_WEIBO: "0"         # 微博需真实浏览器环境，默认关闭
           VERIFY_LINKS: "1"      # 抓完逐条校验原文链接，打不开的直接丢弃
+          BLOCK_HOSTS: "www.jyb.cn"  # 中国教育新闻网在部分国内网络打不开，先拉黑；想收录就清空
         run: python crawler.py --out-dir .
         # 只要江苏内容：run: python crawler.py --out-dir . --region-only
         # Cookie 请在仓库 Settings → Secrets and variables → Actions 里添加
