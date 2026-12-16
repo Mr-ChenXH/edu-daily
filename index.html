@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>教育今日刊 · 基础教育每日热点（幼儿园与义务教育 · 江苏聚焦）</title>
+<meta name="description" content="每日自动整理的基础教育热点，聚焦幼儿园与义务教育阶段，关注学前教育、义务教育、教师发展与家庭教育，聚焦江苏。内容整理自公开报道。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --canvas:#F3F0E8;
+  --surface:#FFFDF8;
+  --ink:#202B2D;
+  --ink-muted:#697275;
+  --line:#B9C0BE;
+  --voltage:#D94B3D;
+  --voltage-secondary:#0D7C83;
+  --highlight:#F2D36B;
+  --inverse:#1E292B;
+  --ink-inverse:#FFFDF8;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px; --s7:72px; --s8:120px;
+
+  --serif:"Noto Serif SC", serif;
+  --sans:"Noto Sans SC", sans-serif;
+  --mono:"IBM Plex Mono", monospace;
+
+  --max:1360px;
+  --pad:48px;
+  --gutter:24px;
+  --header-h:72px;
+
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-drop:cubic-bezier(0.22,1,0.36,1);
+}
+
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;}
+a{color:var(--voltage-secondary);text-decoration:none;}
+button{font-family:inherit;color:inherit;background:none;border:none;padding:0;cursor:pointer;}
+ul,ol{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;}
+p{margin:0;}
+:focus-visible{outline:2px solid var(--voltage-secondary);outline-offset:3px;}
+
+/* paper grain */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ LAYOUT ============ */
+.shell{
+  width:100%;
+  max-width:var(--max);
+  margin:0 auto;
+  padding-left:var(--pad);
+  padding-right:var(--pad);
+}
+.grid12{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);}
+.mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;line-height:1.35;}
+.caption{font-size:12px;line-height:1.35;color:var(--ink-muted);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* ============ HEADER ============ */
+.masthead{
+  position:sticky;top:0;z-index:100;
+  background:var(--canvas);
+  border-bottom:1px solid var(--line);
+  transition:background .25s ease, backdrop-filter .25s ease;
+}
+.masthead.scrolled{
+  background:rgba(243,240,232,.94);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.masthead-inner{
+  height:var(--header-h);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s5);
+}
+.wordmark{
+  display:flex;align-items:baseline;gap:var(--s3);
+  font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);
+  letter-spacing:.02em;
+}
+.wordmark .mark-index{color:var(--voltage);}
+.wordmark:hover{color:var(--voltage-secondary);}
+.head-date{color:var(--ink-muted);text-align:center;flex:0 1 auto;}
+.head-actions{display:flex;align-items:center;gap:var(--s2);}
+.icon-btn{
+  width:44px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid transparent;color:var(--ink);
+  transition:border-color .2s ease,color .2s ease;
+}
+.icon-btn:hover{border-color:var(--line);color:var(--voltage-secondary);}
+.icon-btn[aria-pressed="true"]{border-color:var(--voltage-secondary);color:var(--voltage-secondary);}
+.text-btn{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  min-height:44px;padding:0 var(--s4);
+  border:1px solid var(--ink);
+  background:var(--voltage);
+  color:var(--ink-inverse);
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  transition:background .22s ease,color .22s ease;
+}
+.text-btn:hover{background:var(--ink);}
+.text-btn svg{transition:transform .52s var(--ease-out);}
+.text-btn.is-spinning svg{transform:rotate(360deg);}
+.text-btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+.text-btn.ghost:hover{border-color:var(--ink);background:var(--surface);}
+
+/* search bar */
+.searchbar{display:none;border-top:1px solid var(--line);background:var(--surface);}
+.searchbar.open{display:block;}
+.searchbar-inner{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) 0;}
+.searchbar input{
+  flex:1;height:44px;
+  border:none;border-bottom:1px solid var(--line);
+  background:transparent;
+  font-family:var(--sans);font-size:16px;color:var(--ink);
+  border-radius:0;
+}
+.searchbar input::placeholder{color:var(--ink-muted);}
+.searchbar input:focus{outline:none;border-bottom-color:var(--voltage-secondary);}
+.search-count{color:var(--ink-muted);white-space:nowrap;}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:calc(100vh - var(--header-h));
+  padding-top:var(--s7);
+  padding-bottom:var(--s7);
+  align-content:start;
+}
+.hero-left{grid-column:1 / span 7;display:flex;flex-direction:column;}
+.hero-right{grid-column:8 / span 5;display:flex;flex-direction:column;}
+.eyebrow{display:flex;align-items:center;gap:var(--s3);color:var(--voltage);margin-bottom:var(--s5);}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(42px,6vw,88px);
+  line-height:.98;font-weight:700;
+  margin-bottom:var(--s6);
+}
+.hero h1 .line{display:block;overflow:hidden;}
+.hero h1 .line span{display:block;}
+.hero h1 .accent{color:var(--voltage);}
+.briefing-note{
+  border-left:2px solid var(--ink);
+  padding-left:var(--s4);
+  max-width:52ch;font-size:16px;line-height:1.75;
+}
+.briefing-note strong{font-weight:700;}
+.day-notice{
+  margin-top:var(--s5);display:none;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s4);
+  border:1px solid var(--line);background:var(--surface);font-size:14px;
+}
+.day-notice.show{display:flex;}
+.day-notice .mono{color:var(--voltage);}
+.stamp-wrap{margin-top:var(--s6);display:flex;align-items:flex-end;gap:var(--s5);flex-wrap:wrap;}
+.stamp{
+  border:1px solid var(--voltage);color:var(--voltage);
+  padding:var(--s3) var(--s4) var(--s2);
+  transform:rotate(-3deg);
+  font-family:var(--mono);font-size:22px;letter-spacing:.08em;line-height:1.1;
+}
+.stamp small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;margin-top:2px;opacity:.85;}
+.stamp-meta{padding-bottom:var(--s2);}
+.stamp-meta .mono{color:var(--ink-muted);display:block;}
+.stamp-meta .mono + .mono{margin-top:var(--s1);color:var(--voltage-secondary);}
+.refresh-status{color:var(--voltage) !important;min-height:15px;margin-top:var(--s2);}
+
+/* daily scan */
+.scan-panel{border-top:2px solid var(--ink);padding-top:var(--s4);margin-top:var(--s2);}
+.scan-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s4);}
+.scan-head h2{font-size:20px;}
+.live-tag{display:inline-flex;align-items:center;gap:var(--s2);color:var(--voltage);}
+.live-dot{width:6px;height:6px;background:var(--voltage);border-radius:50%;animation:blink 2.4s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.scan-list li{
+  display:grid;grid-template-columns:14px 1fr auto auto;
+  align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s2);
+  border-bottom:1px solid var(--line);
+  transition:background .2s ease;
+}
+.scan-list li:first-child{border-top:1px solid var(--line);}
+.scan-list li:hover{background:var(--surface);}
+.marker{
+  width:4px;height:4px;border-radius:50%;background:var(--ink-muted);
+  transition:width .26s ease-out,height .26s ease-out;
+}
+.scan-list li:hover .marker{width:8px;height:8px;}
+.marker.red{background:var(--voltage);}
+.marker.teal{background:var(--voltage-secondary);}
+.marker.pulse{animation:markerPulse .26s ease-out;}
+@keyframes markerPulse{from{transform:scale(1)}50%{transform:scale(2.1)}to{transform:scale(1)}}
+.scan-key{font-size:16px;font-weight:500;}
+.scan-key .tag-mark{
+  background-image:linear-gradient(var(--highlight),var(--highlight));
+  background-repeat:no-repeat;background-position:0 88%;
+  background-size:0% .5em;transition:background-size .24s ease-out;
+}
+.scan-list li:hover .scan-key .tag-mark{background-size:100% .5em;}
+.scan-count{color:var(--ink-muted);}
+.scan-state{color:var(--voltage-secondary);text-align:right;}
+.hero-figure{margin-top:var(--s5);border:1px solid var(--line);}
+.hero-figure img{width:100%;height:180px;object-fit:cover;filter:saturate(.92) contrast(1.02);}
+.hero-figure figcaption{padding:var(--s2) var(--s3);border-top:1px solid var(--line);background:var(--surface);color:var(--ink-muted);}
+
+/* ============ SECTION HEADS ============ */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);
+  padding-bottom:var(--s3);border-bottom:2px solid var(--ink);margin-bottom:var(--s6);
+}
+.section-head h2{font-size:32px;line-height:1.15;}
+.filters{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;}
+.chip{
+  min-height:36px;padding:var(--s1) var(--s3);
+  border:1px solid var(--line);
+  font-family:var(--sans);font-size:12px;color:var(--ink-muted);
+  transition:all .2s ease;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink);}
+.chip[aria-pressed="true"]{border-color:var(--voltage-secondary);color:var(--voltage-secondary);border-bottom-width:2px;}
+
+/* ============ FEED ============ */
+.feed{padding-top:var(--s7);padding-bottom:var(--s8);}
+.feed-grid{align-items:start;}
+.lead{
+  grid-column:1 / span 7;
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;flex-direction:column;min-height:100%;
+}
+.lead.wide{grid-column:1 / span 12;}
+.lead-figure{position:relative;}
+.lead-figure img{width:100%;aspect-ratio:16/9;height:320px;object-fit:cover;}
+.stamp-tab{position:absolute;left:-1px;top:-1px;background:var(--voltage);color:var(--ink-inverse);padding:var(--s2) var(--s3);}
+.stamp-tab .mono{letter-spacing:.12em;}
+.lead-body{padding:var(--s5);display:flex;flex-direction:column;flex:1;}
+.cat-stamp{display:inline-block;border:1px solid var(--voltage);color:var(--voltage);padding:2px var(--s2);margin-bottom:var(--s4);}
+.lead h3{font-size:32px;line-height:1.15;margin-bottom:var(--s4);}
+.lead h3 button{text-align:left;display:block;}
+.lead h3 button:hover{color:var(--voltage-secondary);}
+.summary{margin-bottom:var(--s5);max-width:56ch;}
+.meta-block{border-top:1px solid var(--line);margin-top:auto;}
+.meta-row{
+  display:grid;grid-template-columns:110px 1fr;gap:var(--s3);
+  padding:var(--s3) 0;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.meta-row dt{color:var(--ink-muted);}
+.meta-row dd{margin:0;font-size:14px;}
+.lead-actions{display:flex;align-items:center;gap:var(--s5);padding-top:var(--s5);flex-wrap:wrap;}
+.action-link{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  color:var(--voltage-secondary);
+  font-family:var(--sans);font-size:14px;font-weight:500;min-height:44px;
+}
+.action-link .rule{display:block;width:24px;height:1px;background:var(--voltage-secondary);transition:width .22s ease-out;}
+.action-link:hover .rule{width:40px;}
+.action-link:hover .link-icon{transform:translateX(4px);}
+.link-icon{transition:transform .22s ease-out;}
+
+.support-stack{grid-column:8 / span 5;display:flex;flex-direction:column;gap:var(--gutter);}
+.support-card{
+  background:var(--surface);border:1px solid var(--line);
+  padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);
+  transition:border-color .22s ease;
+}
+.support-card:hover{border-color:var(--ink);}
+.support-card .top{display:flex;align-items:center;gap:var(--s3);color:var(--ink-muted);flex-wrap:wrap;}
+.support-card h3{font-size:24px;line-height:1.25;}
+.support-card h3 button{text-align:left;}
+.support-card h3 button:hover{color:var(--voltage-secondary);}
+.support-card p{font-size:15px;line-height:1.7;}
+.support-card .foot{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  margin-top:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3);
+}
+.region-tag{
+  border:1px solid var(--voltage-secondary);color:var(--voltage-secondary);
+  padding:1px 6px;
+}
+
+/* ============ ROW LIST ============ */
+.rows-wrap{margin-top:var(--s8);}
+.rows-head{
+  display:grid;grid-template-columns:56px 2fr 1fr 180px 130px 96px;gap:var(--s4);
+  padding-bottom:var(--s2);border-bottom:1px solid var(--ink);color:var(--ink-muted);
+}
+.news-row{
+  display:grid;grid-template-columns:56px 2fr 1fr 180px 130px 96px;gap:var(--s4);
+  align-items:center;min-height:88px;padding:var(--s4) 0;
+  border-bottom:1px solid var(--line);transition:background .22s ease;
+}
+.news-row:hover{background:var(--surface);}
+.news-row .idx{color:var(--ink-muted);}
+.news-row:hover .idx{color:var(--voltage);}
+.row-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.35;text-align:left;}
+.row-title:hover{color:var(--voltage-secondary);}
+.row-cat{color:var(--ink-muted);font-size:14px;}
+.row-src{color:var(--voltage-secondary);font-size:14px;}
+.row-date{color:var(--ink-muted);}
+.row-action{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  color:var(--voltage-secondary);
+  font-family:var(--sans);font-size:13px;font-weight:500;justify-self:end;
+}
+.row-action .link-icon{transition:transform .22s ease-out;}
+.row-action:hover .link-icon{transform:translateX(4px);}
+
+/* ============ DETAIL ============ */
+.detail{padding-top:var(--s6);padding-bottom:var(--s8);}
+.detail-inner{background:var(--surface);border:1px solid var(--line);}
+.detail-back{grid-column:1 / span 3;padding:var(--s5);}
+.detail-main{grid-column:4 / span 6;padding:var(--s5) var(--s5) var(--s7);}
+.detail-aside{grid-column:10 / span 3;padding:var(--s5);border-left:1px solid var(--line);}
+.back-link{display:inline-flex;align-items:center;gap:var(--s2);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;min-height:44px;}
+.back-link:hover{color:var(--voltage-secondary);}
+.detail-meta-strip{
+  display:flex;flex-wrap:wrap;gap:var(--s5);
+  padding-bottom:var(--s4);border-bottom:1px solid var(--line);margin-bottom:var(--s5);color:var(--ink-muted);
+}
+.detail-meta-strip b{color:var(--voltage-secondary);font-weight:500;}
+.detail h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.15;margin-bottom:var(--s5);}
+.detail-figure{margin:var(--s5) 0;border:1px solid var(--line);}
+.detail-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;}
+.detail-figure figcaption{padding:var(--s2) var(--s3);border-top:1px solid var(--line);color:var(--ink-muted);}
+.detail-summary{
+  font-size:18px;line-height:1.8;
+  border-left:2px solid var(--highlight);
+  padding-left:var(--s4);margin-bottom:var(--s6);
+}
+.points-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4);color:var(--voltage);}
+.points-head::after{content:"";flex:1;height:1px;background:var(--line);}
+.points li{
+  display:grid;grid-template-columns:48px 1fr;gap:var(--s3);
+  padding:var(--s4) 0;border-bottom:1px solid var(--line);
+}
+.points li:first-child{border-top:1px solid var(--line);}
+.points .num{color:var(--voltage);padding-top:4px;}
+.detail-cta{margin-top:var(--s6);display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;}
+.aside-title{color:var(--ink-muted);padding-bottom:var(--s2);border-bottom:1px solid var(--ink);margin-bottom:var(--s4);}
+.rel-item{display:block;width:100%;text-align:left;padding:var(--s3) 0;border-bottom:1px solid var(--line);}
+.rel-item .mono{color:var(--ink-muted);display:block;margin-bottom:var(--s1);}
+.rel-item strong{font-family:var(--serif);font-size:16px;line-height:1.4;font-weight:700;}
+.rel-item:hover strong{color:var(--voltage-secondary);}
+
+/* ============ ARCHIVE ============ */
+.archive{padding-top:var(--s8);padding-bottom:var(--s8);border-top:1px solid var(--line);}
+.archive-heading{grid-column:1 / span 4;}
+.archive-heading h2{font-size:32px;line-height:1.15;margin-bottom:var(--s4);}
+.archive-heading p{color:var(--ink-muted);font-size:15px;max-width:32ch;}
+.archive-heading .mono{color:var(--voltage);display:block;margin-bottom:var(--s4);}
+.archive-shelf-wrap{
+  grid-column:5 / span 8;position:relative;
+  overflow-x:auto;overflow-y:hidden;padding-bottom:var(--s4);scrollbar-width:thin;
+}
+.archive-shelf{display:flex;gap:var(--s4);min-width:min-content;padding-top:26px;position:relative;}
+.archive-shelf::before{content:"";position:absolute;left:0;right:0;top:12px;height:1px;background:var(--voltage);opacity:.55;}
+.date-slip{
+  flex:0 0 220px;min-height:112px;
+  background:var(--surface);border:1px solid var(--line);
+  padding:var(--s4);
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-align:left;position:relative;
+  transition:border-color .22s ease,transform .22s ease;
+}
+.date-slip::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:var(--voltage);opacity:.55;}
+.date-slip:hover{border-color:var(--ink);transform:translateY(-2px);}
+.date-slip .d{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1;}
+.date-slip .w{color:var(--ink-muted);}
+.date-slip .n{color:var(--voltage-secondary);margin-top:var(--s3);}
+.date-slip[aria-current="true"]{border:2px solid var(--voltage-secondary);}
+.date-slip[aria-current="true"] .d{color:var(--voltage);}
+.date-slip[aria-current="true"] .w{color:var(--ink);}
+
+/* ============ FOOTER ============ */
+.site-footer{background:var(--inverse);color:var(--ink-inverse);padding-top:var(--s7);padding-bottom:var(--s7);}
+.footer-grid{align-items:start;}
+.foot-brand{grid-column:1 / span 4;}
+.foot-brand h2{font-family:var(--serif);font-size:28px;line-height:1.25;margin-bottom:var(--s4);}
+.foot-brand p{color:#B4BEC0;font-size:15px;max-width:34ch;}
+.foot-registry{grid-column:6 / span 3;}
+.foot-scope{grid-column:9 / span 2;}
+.foot-updated{grid-column:11 / span 2;}
+.foot-label{color:#8C9799;padding-bottom:var(--s2);border-bottom:1px solid #3A4547;margin-bottom:var(--s4);}
+.foot-registry li{padding:var(--s2) 0;border-bottom:1px solid #2C3739;}
+.foot-registry a{color:var(--ink-inverse);font-size:14px;}
+.foot-registry a:hover{color:var(--highlight);}
+.foot-scope p,.foot-updated p{color:#B4BEC0;font-size:13px;line-height:1.7;}
+.foot-updated .mono{color:var(--highlight);display:block;margin-bottom:var(--s2);}
+.foot-legal{
+  margin-top:var(--s7);padding-top:var(--s4);
+  border-top:1px solid #3A4547;
+  display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap;
+  color:#7D8A8C;
+}
+
+/* ============ STATES ============ */
+.state-\boxed{
+  grid-column:1 / span 12;
+  border:1px solid var(--line);background:var(--surface);
+  padding:var(--s7) var(--s5);text-align:left;
+}
+.state-box .mono{color:var(--voltage);display:block;margin-bottom:var(--s4);}
+.state-box h3{font-family:var(--serif);font-size:28px;margin-bottom:var(--s3);}
+.state-box p{color:var(--ink-muted);margin-bottom:var(--s5);max-width:52ch;}
+.state-actions{display:flex;gap:var(--s4);flex-wrap:wrap;}
+.state-box.error{border-color:var(--voltage);}
+.state-box.error .mono{color:var(--voltage);}
+
+.skeleton{grid-column:1 / span 12;display:flex;flex-direction:column;gap:var(--s4);}
+.sk-strip{border:1px solid var(--line);background:var(--surface);padding:var(--s5);}
+.sk-line{height:1px;background:var(--line);margin-bottom:var(--s3);animation:pulseLine 1.4s ease-in-out infinite;}
+.sk-line.w60{width:60%;}.sk-line.w40{width:40%;}.sk-line.w80{width:80%;}
+@keyframes pulseLine{0%,100%{opacity:.35}50%{opacity:1}}
+.sk-status{display:flex;align-items:center;gap:var(--s3);color:var(--ink-muted);margin-top:var(--s2);}
+.unavailable{
+  display:inline-flex;align-items:center;gap:var(--s2);color:var(--ink-muted);
+  border:1px dashed var(--line);padding:2px var(--s2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+}
+
+/* ============ MOTION ============ */
+.reveal{opacity:0;transform:translateY(16px);}
+.reveal.in{opacity:1;transform:translateY(0);transition:opacity .48s var(--ease-out),transform .48s var(--ease-out);}
+.stamp{animation:stampDrop .42s var(--ease-drop) both;}
+@keyframes stampDrop{
+  from{opacity:0;transform:translateY(-18px) rotate(-8deg);}
+  to{opacity:1;transform:translateY(0) rotate(-3deg);}
+}
+.scan-list li{opacity:0;animation:scanIn .32s var(--ease-drop) both;}
+.scan-list li:nth-child(1){animation-delay:.08s;}
+.scan-list li:nth-child(2){animation-delay:.16s;}
+.scan-list li:nth-child(3){animation-delay:.24s;}
+.scan-list li:nth-child(4){animation-delay:.32s;}
+.scan-list li:nth-child(5){animation-delay:.40s;}
+@keyframes scanIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.clip-reveal .clip-inner{animation:clipIn .56s var(--ease-drop) both;}
+@keyframes clipIn{
+  from{clip-path:inset(0 100% 0 0);opacity:.2;}
+  to{clip-path:inset(0 0 0 0);opacity:1;}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1199px){
+  :root{--pad:24px;--gutter:20px;}
+  .lead{grid-column:1 / span 12;}
+  .support-stack{grid-column:1 / span 12;flex-direction:row;}
+  .support-card{flex:1;}
+  .detail-back{grid-column:1 / span 12;border-bottom:1px solid var(--line);}
+  .detail-main{grid-column:1 / span 12;}
+  .detail-aside{grid-column:1 / span 12;border-left:none;border-top:1px solid var(--line);}
+  .archive-heading{grid-column:1 / span 12;margin-bottom:var(--s6);}
+  .archive-shelf-wrap{grid-column:1 / span 12;}
+  .foot-brand{grid-column:1 / span 12;margin-bottom:var(--s6);}
+  .foot-registry{grid-column:1 / span 5;}
+  .foot-scope{grid-column:7 / span 3;}
+  .foot-updated{grid-column:10 / span 3;}
+  .rows-head{grid-template-columns:48px 2fr 110px 150px 110px 90px;}
+  .news-row{grid-template-columns:48px 2fr 110px 150px 110px 90px;}
+}
+@media (max-width:899px){
+  .hero{min-height:0;padding-top:var(--s6);}
+  .hero-left{grid-column:1 / span 12;}
+  .hero-right{grid-column:1 / span 12;margin-top:var(--s7);}
+  .hero h1{font-size:clamp(38px,9vw,58px);}
+  .support-stack{flex-direction:column;}
+  .rows-head{display:none;}
+  .news-row{grid-template-columns:1fr;gap:var(--s2);padding:var(--s5) 0;}
+  .news-row .idx{margin-bottom:var(--s1);}
+  .row-action{justify-self:start;}
+  .lead h3{font-size:28px;}
+  .section-head{flex-direction:column;align-items:flex-start;gap:var(--s4);}
+}
+@media (max-width:599px){
+  :root{--pad:16px;--gutter:16px;--header-h:56px;}
+  .head-date{display:none;}
+  .wordmark{font-size:17px;}
+  .masthead-inner{gap:var(--s3);}
+  .text-btn{padding:0 var(--s3);font-size:13px;}
+  .hero h1{font-size:clamp(38px,11vw,58px);}
+  .lead-figure img{height:220px;}
+  .lead-body{padding:var(--s4);}
+  .lead h3{font-size:24px;}
+  .meta-row{grid-template-columns:88px 1fr;}
+  .detail-main,.detail-back,.detail-aside{padding:var(--s4);}
+  .date-slip{flex:0 0 78vw;}
+  .foot-registry,.foot-scope,.foot-updated{grid-column:1 / span 12;margin-bottom:var(--s5);}
+  .stamp{font-size:18px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1;transform:none;}
+  .scan-list li{opacity:1;}
+  .stamp{opacity:1;transform:rotate(-3deg);}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="masthead" id="masthead">
+  <div class="shell masthead-inner">
+    <a href="#top" class="wordmark" id="wordmark">
+      <span>教育今日刊</span>
+      <span class="mono mark-index">EDU / DAILY 001</span>
+    </a>
+    <div class="head-date mono" id="headDate">--</div>
+    <div class="head-actions">
+      <button class="icon-btn" id="searchToggle" aria-pressed="false" aria-controls="searchbar" aria-label="搜索教育热点" title="搜索">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="text-btn" id="refreshBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+        <span id="refreshLabel">刷新</span>
+      </button>
+    </div>
+  </div>
+  <div class="searchbar" id="searchbar">
+    <div class="shell searchbar-inner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#697275" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="searchInput" placeholder="搜索标题、来源或分类，例如：普惠园 / 基础教育 / 江苏" aria-label="搜索教育热点">
+      <span class="search-count mono" id="searchCount">--</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="shell grid12 hero" aria-labelledby="heroTitle">
+    <div class="hero-left">
+      <div class="eyebrow mono">TODAY&rsquo;S BRIEFING / 今日教育简报</div>
+      <h1 id="heroTitle" class="clip-reveal">
+        <span class="line"><span class="clip-inner">教育现场</span></span>
+        <span class="line"><span class="clip-inner">今日有这些<span class="accent">变化</span></span></span>
+      </h1>
+      <p class="briefing-note">
+        从政策发布到课堂实践，快速了解<strong>今日教育热点</strong>。聚焦<strong>基础教育（幼儿园与义务教育阶段）</strong>，关注学前教育、义务教育、教师发展与家庭教育，<strong>聚焦江苏</strong>。内容整理自公开报道，点击「查看原文」跳转来源页面。
+      </p>
+
+      <div class="day-notice" id="dayNotice" role="status">
+        <span class="mono" id="dayNoticeDate">--</span>
+        <span id="dayNoticeText">正在查看往日归档。</span>
+        <button class="text-btn ghost" id="backToToday" style="margin-left:auto;">回到今天</button>
+      </div>
+
+      <div class="stamp-wrap">
+        <div class="stamp" id="dateStamp">
+          <span id="stampDate">--</span>
+          <small>DAILY INDEX</small>
+        </div>
+        <div class="stamp-meta">
+          <span class="mono">本期收录 <b id="stampCount">--</b> 条 · 幼儿园 <b id="stampEdu">--</b> 条 · 义务教育 <b id="stampYw">--</b> 条 · 江苏 <b id="stampJs">--</b> 条</span>
+          <span class="mono">数据同步 <b id="stampUpdated">--</b></span>
+          <div class="mono refresh-status" id="refreshStatus" role="status"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-right" aria-labelledby="scanTitle">
+      <div class="scan-panel">
+        <div class="scan-head">
+          <h2 id="scanTitle">今日扫描</h2>
+          <span class="live-tag mono"><span class="live-dot"></span>LIVE INDEX</span>
+        </div>
+        <ul class="scan-list" id="scanList"></ul>
+      </div>
+
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=70"
+             alt="教室黑板前的教学场景" width="1200" height="675" loading="eager">
+        <figcaption class="mono">场景示意图 / Unsplash</figcaption>
+      </figure>
+    </aside>
+  </section>
+
+  <!-- ================= FEED ================= -->
+  <section class="shell feed" id="feedSection" aria-labelledby="feedTitle">
+    <div class="section-head">
+      <div>
+        <div class="mono" style="color:var(--voltage);margin-bottom:var(--s2);">BRIEFING FEED / 今日简报</div>
+        <h2 id="feedTitle">今日教育热点</h2>
+      </div>
+      <div class="filters" id="filterBar" role="group" aria-label="按分类筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="江苏" aria-pressed="false">江苏</button>
+        <button class="chip" data-filter="学前教育" aria-pressed="false">学前教育</button>
+        <button class="chip" data-filter="义务教育" aria-pressed="false">义务教育</button>
+        <button class="chip" data-filter="教育政策" aria-pressed="false">教育政策</button>
+        <button class="chip" data-filter="教师发展" aria-pressed="false">教师发展</button>
+        <button class="chip" data-filter="家庭教育" aria-pressed="false">家庭教育</button>
+      </div>
+    </div>
+
+    <div class="grid12 feed-grid" id="feedGrid" aria-live="polite"></div>
+
+    <div class="rows-wrap" id="rowsWrap">
+      <div class="section-head" style="margin-bottom:var(--s5);">
+        <div>
+          <div class="mono" style="color:var(--ink-muted);margin-bottom:var(--s2);">MORE STORIES / 其余条目</div>
+          <h2 style="font-size:24px;">更多教育动态</h2>
+        </div>
+        <div class="mono" id="rowsMeta" style="color:var(--ink-muted);"></div>
+      </div>
+      <div class="rows-head mono" aria-hidden="true">
+        <span>NO.</span><span>标题</span><span>分类</span><span>来源</span><span>时间</span><span>原文</span>
+      </div>
+      <div id="rowList"></div>
+    </div>
+  </section>
+
+  <!-- ================= DETAIL ================= -->
+  <section class="shell detail grid12" id="detailView" hidden aria-labelledby="detailTitle">
+    <div class="detail-inner grid12" style="grid-column:1 / span 12;">
+      <div class="detail-back">
+        <button class="back-link" id="detailBack">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+          返回今日简报
+        </button>
+        <div class="mono" style="color:var(--ink-muted);margin-top:var(--s5);" id="detailIndex"></div>
+      </div>
+      <article class="detail-main" id="detailMain"></article>
+      <aside class="detail-aside">
+        <div class="aside-title mono">RELATED / 相关阅读</div>
+        <div id="detailRelated"></div>
+        <div class="aside-title mono" style="margin-top:var(--s6);">SCOPE / 影响范围</div>
+        <p class="caption" id="detailScope" style="color:var(--ink);"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= ARCHIVE ================= -->
+  <section class="shell grid12 archive" aria-labelledby="archiveTitle">
+    <div class="archive-heading">
+      <span class="mono">ARCHIVE / 往日归档</span>
+      <h2 id="archiveTitle">往日归档</h2>
+      <p>按日期查看过去的教育热点。每一天都是一份独立的简报，随时可以翻回。</p>
+    </div>
+    <div class="archive-shelf-wrap">
+      <div class="archive-shelf" id="archiveShelf"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="shell grid12 footer-grid">
+    <div class="foot-brand">
+      <h2>每日整理教育热点<br>聚焦基础教育（幼儿园与义务教育）· 聚焦江苏</h2>
+      <p>把分散的政策、教研与课堂消息，整理成一份可以马上读完的每日简报。内容整理自公开报道，以来源原文为准。</p>
+    </div>
+    <div class="foot-registry">
+      <div class="foot-label mono">SOURCE REGISTRY / 来源登记</div>
+      <ul>
+        <li><a href="https://jyt.jiangsu.gov.cn/" target="_blank" rel="noopener noreferrer">江苏省教育厅<span class="sr-only">（在新窗口打开）</span></a></li>
+        <li><a href="https://www.jsenews.com/" target="_blank" rel="noopener noreferrer">江苏教育新闻网<span class="sr-only">（在新窗口打开）</span></a></li>
+        <li><a href="https://www.moe.gov.cn/" target="_blank" rel="noopener noreferrer">教育部<span class="sr-only">（在新窗口打开）</span></a></li>
+        <li><a href="https://www.jyb.cn/" target="_blank" rel="noopener noreferrer">中国教育新闻网<span class="sr-only">（在新窗口打开）</span></a></li>
+      </ul>
+    </div>
+    <div class="foot-scope">
+      <div class="foot-label mono">SCOPE / 收录范围</div>
+      <p>学前教育<br>义务教育<br>教育政策<br>教师发展<br>家庭教育<br>江苏聚焦</p>
+    </div>
+    <div class="foot-updated">
+      <div class="foot-label mono">UPDATED / 数据同步</div>
+      <span class="mono" id="footUpdated">--</span>
+      <p>每日 08:05 自动整理<br>可随时手动刷新</p>
+    </div>
+  </div>
+  <div class="shell foot-legal mono">
+    <span>EDU / DAILY · 教育今日刊</span>
+    <span>仅收录基础教育内容（幼儿园与义务教育阶段）· 整理自公开报道 · 内容以来源原文为准</span>
+    <span>&copy; 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var ICON_EXT = '<svg class="link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg>';
+
+  /* ===== 数据层：优先用 data.js（crawler.py 自动生成），缺失时用内置兜底 ===== */
+  var DATA = window.EDU_DATA || {
+    "2026-12-14": {
+      label:"12.14", weekday:"周一", full:"2026年12月14日", fullWeek:"星期一",
+      updated:"2026-12-14 13:10",
+      items:[
+        {
+          id:"d14-01",
+          title:"全国妇联等18部门印发《家庭教育发展“十五五”规划》",
+          summary:"规划提出，到2030年覆盖城乡的家庭教育指导服务体系更加完善，专业化指导服务队伍更加充实。",
+          category:"家庭教育",
+          source:"央广网·中国之声",
+          published:"2026-12-13 11:16",
+          url:"https://china.cnr.cn/news/20261213/t20261213_527902282.shtml",
+          region:"",
+          scope:"各地妇联、中小学幼儿园、家庭教育指导机构",
+          value:"了解未来五年家庭教育指导服务的建设方向",
+          image:"https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=70",
+          imageAlt:"书架上排列的图书（场景示意图）",
+          points:[
+            "全国妇联等18部门近日联合印发《家庭教育发展“十五五”规划》。",
+            "规划提出到2030年，覆盖城乡的家庭教育指导服务体系更加完善。",
+            "专业化指导服务队伍更加充实，指导服务供给更加均衡可及。"
+          ]
+        },
+        {
+          id:"d14-02",
+          title:"教育部：中小学幼儿园将100%设置公安机关护学岗",
+          summary:"护学岗权责归位是第一步，常态化运行与落实情况更受关注。",
+          category:"教育政策",
+          source:"海报新闻",
+          published:"2026-12-09 14:09",
+          url:"https://www.dzwww.com/news/hbsxnews/202612/t20261209_18373489.htm",
+          region:"",
+          scope:"中小学幼儿园安全管理",
+          value:"对照本园本校上下学时段的秩序管理要求",
+          image:"",
+          imageAlt:"",
+          points:[
+            "教育部明确中小学幼儿园将100%设置公安机关护学岗。",
+            "舆论关注点从“有没有”转向“运行得好不好”。",
+            "上下学时段的秩序与安全管理是落地重点。"
+          ]
+        },
+        {
+          id:"d14-03",
+          title:"“童语同音”！遵义举办幼儿教师专业能力提升培训",
+          summary:"12月12日至13日，遵义市2026年“童语同音”幼儿教师专业能力提升培训在市教师培训中心举行。",
+          category:"教师发展",
+          source:"今日头条",
+          published:"2026-12-13 19:31",
+          url:"https://www.toutiao.com/article/7718749853869834752/",
+          region:"",
+          scope:"遵义市幼儿教师、县域教研员",
+          value:"关注国家通用语言文字教育在学前阶段的师资准备",
+          image:"",
+          imageAlt:"",
+          points:[
+            "培训于12月12日至13日在遵义市教师培训中心举行。",
+            "“童语同音”是面向学前儿童普通话教育的国家级专项计划。",
+            "培训聚焦幼儿教师普通话教学与语言活动设计能力提升。"
+          ]
+        },
+        {
+          id:"d14-04",
+          title:"宜章县机关幼儿园举办“幼儿园音乐教学创新与课题实践”培训",
+          summary:"12月10日，宜章县教师发展中心主办、机关幼儿园承办的县校联动项目第二期培训在园内举行。",
+          category:"教师发展",
+          source:"华声在线",
+          published:"2026-12-14 10:30",
+          url:"https://hunan.voc.com.cn/news/202612/34507608.html",
+          region:"",
+          scope:"宜章县幼儿教师、县域学前教育教研",
+          value:"观察县域教研如何把课题研究落到课堂",
+          image:"",
+          imageAlt:"",
+          points:[
+            "培训由宜章县教师发展中心主办、县机关幼儿园承办。",
+            "主题为“趣研音乐・赋能课堂”，聚焦幼儿园音乐教学创新与课题实践。"
+          ]
+        },
+        {
+          id:"d14-05",
+          title:"江西发布儿童友好新政：逐步推行免费学前教育",
+          summary:"《关于在全社会推进儿童友好建设的若干措施》提出逐步推行免费学前教育，并推进街区、社区、公园儿童友好空间全覆盖。",
+          category:"学前教育",
+          source:"江西新闻网",
+          published:"2026-12-11 09:08",
+          url:"https://m.jxnews.com.cn/jx/system/2026/12/11/031312313.shtml",
+          region:"",
+          scope:"江西省适龄儿童家庭、教育与卫健部门",
+          value:"了解省级免费学前教育的推进口径与时间表",
+          image:"",
+          imageAlt:"",
+          points:[
+            "江西省发展改革委、省妇儿工委办联合印发《关于在全社会推进儿童友好建设的若干措施》。",
+            "提出逐步推行免费学前教育。",
+            "江西儿童友好建设由试点探索迈向以城市为基本单元的全域推进。"
+          ]
+        }
+      ]
+    }
+  };
+
+  var DATE_KEYS = Object.keys(DATA).sort().reverse();
+
+  var state = {
+    dateKey: DATE_KEYS[0] || "",
+    filter:"all", query:"", view:"feed", detailId:null,
+    loading:false, error:false
+  };
+
+  /* ========== 工具 ========== */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function currentDay(){ return DATA[state.dateKey] || null; }
+  function fmtTime(t){ return String(t || "").replace(/-/g,".").slice(0,16); }
+
+  function visibleItems(){
+    var day = currentDay();
+    if(!day) return [];
+    var q = state.query.trim().toLowerCase();
+    return day.items.filter(function(it){
+      if(state.filter === "江苏"){
+        if(it.region !== "江苏") return false;
+      }else if(state.filter !== "all" && it.category !== state.filter){
+        return false;
+      }
+      if(!q) return true;
+      var hay = (it.title + it.summary + it.category + it.source + (it.region||"") + (it.points||[]).join(" ")).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  var SCAN_KEYS = [
+    ["学前教育","red"],["义务教育",""],["教师发展","teal"],["家庭教育",""],["教育政策",""]
+  ];
+  function buildScan(day){
+    return SCAN_KEYS.map(function(k){
+      var n = day.items.filter(function(it){
+        return (it.category + it.title + it.summary).indexOf(k[0]) !== -1;
+      }).length;
+      var status = n ? (k[0] === "学前教育" ? "重点关注" : "已收录") : "暂无更新";
+      return [k[0], n + " 条", status, k[1]];
+    });
+  }
+
+  /* ========== 头部 / 图章 ========== */
+  function renderHeaderMeta(){
+    var day = currentDay();
+    if(!day){
+      $("headDate").textContent = "等待数据";
+      return;
+    }
+    $("headDate").textContent = day.full + " · " + day.fullWeek;
+    $("stampDate").textContent = day.label + " / " + day.weekday;
+    $("stampCount").textContent = day.items.length;
+    $("stampEdu").textContent = day.items.filter(function(i){ return i.category === "学前教育"; }).length;
+    $("stampYw").textContent = day.items.filter(function(i){ return i.category === "义务教育"; }).length;
+    $("stampJs").textContent = day.items.filter(function(i){ return i.region === "江苏"; }).length;
+    $("stampUpdated").textContent = (window.EDU_META && window.EDU_META.updated) || day.updated;
+    $("footUpdated").textContent = (window.EDU_META && window.EDU_META.updated) || day.updated;
+
+    var notice = $("dayNotice");
+    if(state.dateKey !== DATE_KEYS[0]){
+      notice.classList.add("show");
+      $("dayNoticeDate").textContent = day.label;
+      $("dayNoticeText").textContent = "正在查看 " + day.full + " 的往日归档。";
+    }else{
+      notice.classList.remove("show");
+    }
+  }
+
+  function renderScan(){
+    var list = $("scanList");
+    list.innerHTML = "";
+    var day = currentDay();
+    if(!day) return;
+    buildScan(day).forEach(function(row){
+      var li = document.createElement("li");
+      li.innerHTML =
+        '<span class="marker ' + esc(row[3]) + '" aria-hidden="true"></span>' +
+        '<span class="scan-key"><span class="tag-mark">' + esc(row[0]) + '</span></span>' +
+        '<span class="scan-count mono">' + esc(row[1]) + '</span>' +
+        '<span class="scan-state mono">' + esc(row[2]) + '</span>';
+      list.appendChild(li);
+    });
+  }
+
+  /* ========== 简报版面 ========== */
+  function extLink(it, cls, label){
+    if(it.url){
+      return '<a class="' + cls + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+        label + ICON_EXT +
+        '<span class="sr-only">（' + esc(it.source) + '，在新窗口打开原文）</span></a>';
+    }
+    return '<span class="unavailable">原文暂不可用</span>';
+  }
+
+  function leadMarkup(it, wide){
+    return '' +
+      '<article class="lead reveal' + (wide ? " wide" : "") + '" aria-labelledby="lead-title">' +
+        (it.image ?
+          '<div class="lead-figure">' +
+            '<div class="stamp-tab"><span class="mono">今日焦点 / LEAD</span></div>' +
+            '<img src="' + esc(it.image) + '" alt="' + esc(it.imageAlt || it.title) + '" loading="lazy">' +
+          '</div>' : '') +
+        '<div class="lead-body">' +
+          '<span class="cat-stamp mono">' + esc(it.category) + '</span>' +
+          '<h3 id="lead-title"><button type="button" data-detail="' + esc(it.id) + '">' + esc(it.title) + '</button></h3>' +
+          '<p class="summary">' + esc(it.summary) + '</p>' +
+          '<dl class="meta-block">' +
+            '<div class="meta-row"><dt class="mono">来源</dt><dd>' + esc(it.source) + '</dd></div>' +
+            '<div class="meta-row"><dt class="mono">发布时间</dt><dd class="mono">' + esc(fmtTime(it.published)) + '</dd></div>' +
+            (it.region ? '<div class="meta-row"><dt class="mono">地域</dt><dd>' + esc(it.region) + '</dd></div>' : '') +
+            '<div class="meta-row"><dt class="mono">影响范围</dt><dd>' + esc(it.scope) + '</dd></div>' +
+            '<div class="meta-row"><dt class="mono">阅读价值</dt><dd>' + esc(it.value) + '</dd></div>' +
+          '</dl>' +
+          '<div class="lead-actions">' +
+            extLink(it, "action-link", "查看原文") +
+            '<button class="action-link" type="button" data-detail="' + esc(it.id) + '">查看要点<span class="rule" aria-hidden="true"></span></button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function supportMarkup(it){
+    return '' +
+      '<article class="support-card reveal">' +
+        '<div class="top"><span class="mono">' + esc(it.category) + '</span>' +
+          (it.region ? '<span class="mono region-tag">' + esc(it.region) + '</span>' : '') +
+          '<span class="mono">' + esc(fmtTime(it.published)) + '</span></div>' +
+        '<h3><button type="button" data-detail="' + esc(it.id) + '">' + esc(it.title) + '</button></h3>' +
+        '<p>' + esc(it.summary) + '</p>' +
+        '<div class="foot">' +
+          '<span class="row-src mono">' + esc(it.source) + '</span>' +
+          extLink(it, "row-action", "查看原文") +
+        '</div>' +
+      '</article>';
+  }
+
+  function rowMarkup(it, idx){
+    return '' +
+      '<div class="news-row reveal">' +
+        '<span class="idx mono">' + (idx < 9 ? "0" : "") + (idx + 1) + '</span>' +
+        '<button class="row-title" type="button" data-detail="' + esc(it.id) + '">' + esc(it.title) + '</button>' +
+        '<span class="row-cat">' + esc(it.category) + (it.region ? ' · <span class="region-tag">' + esc(it.region) + '</span>' : '') + '</span>' +
+        '<span class="row-src mono">' + esc(it.source) + '</span>' +
+        '<span class="row-date mono">' + esc(fmtTime(it.published)) + '</span>' +
+        extLink(it, "row-action", "查看原文") +
+      '</div>';
+  }
+
+  /* ========== 渲染 feed ========== */
+  function renderFeed(){
+    var grid = $("feedGrid");
+    var rowList = $("rowList");
+
+    if(state.loading){
+      grid.innerHTML =
+        '<div class="skeleton" aria-busy="true">' +
+          '<div class="sk-strip"><div class="sk-line w80"></div><div class="sk-line w60"></div><div class="sk-line w40"></div></div>' +
+          '<div class="sk-strip"><div class="sk-line w60"></div><div class="sk-line w80"></div></div>' +
+          '<div class="sk-status mono"><span class="live-dot"></span>正在扫描今日教育动态</div>' +
+        '</div>';
+      rowList.innerHTML = "";
+      $("rowsWrap").style.display = "none";
+      return;
+    }
+
+    if(state.error || !currentDay()){
+      grid.innerHTML =
+        '<div class="state-box error">' +
+          '<span class="mono">ERROR / 获取失败</span>' +
+          '<h3>暂时无法获取今日热点，请稍后重试</h3>' +
+          '<p>数据抓取没有返回结果。可以先查看往日归档，或者运行 python crawler.py 生成 data.js 后点「重新获取」。</p>' +
+          '<div class="state-actions">' +
+            '<button class="text-btn" id="retryBtn">重新获取</button>' +
+            '<button class="text-btn ghost" id="errArchiveBtn">查看往日归档</button>' +
+          '</div>' +
+        '</div>';
+      rowList.innerHTML = "";
+      $("rowsWrap").style.display = "none";
+      $("retryBtn").addEventListener("click", refresh);
+      $("errArchiveBtn").addEventListener("click", function(){
+        document.querySelector(".archive").scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      return;
+    }
+
+    var items = visibleItems();
+
+    if(items.length === 0){
+      var isToday = state.dateKey === DATE_KEYS[0];
+      grid.innerHTML =
+        '<div class="state-box">' +
+          '<span class="mono">EMPTY / 无结果</span>' +
+          '<h3>' + (state.query || state.filter !== "all"
+              ? "没有符合条件的教育热点"
+              : (isToday ? "今天没有新的教育热点" : "这一天没有收录的教育热点")) + '</h3>' +
+          '<p>可以换一个关键词，或调整分类筛选。往日的完整简报仍然保留在归档中。</p>' +
+          '<div class="state-actions">' +
+            '<button class="text-btn" id="emptyPrev">查看往日</button>' +
+            '<button class="text-btn ghost" id="emptyReset">清除筛选</button>' +
+          '</div>' +
+        '</div>';
+      rowList.innerHTML = "";
+      $("rowsWrap").style.display = "none";
+      $("emptyReset").addEventListener("click", function(){
+        state.filter = "all"; state.query = "";
+        $("searchInput").value = "";
+        syncFilterChips();
+        renderFeed();
+      });
+      $("emptyPrev").addEventListener("click", gotoPrevDay);
+      return;
+    }
+
+    var lead = items[0];
+    var support = items.slice(1,3);
+    var rest = items.slice(3);
+
+    grid.innerHTML =
+      leadMarkup(lead, support.length === 0) +
+      (support.length ? '<div class="support-stack">' + support.map(supportMarkup).join("") + '</div>' : '');
+
+    if(rest.length){
+      $("rowsWrap").style.display = "";
+      rowList.innerHTML = rest.map(rowMarkup).join("");
+      $("rowsMeta").textContent = "共 " + rest.length + " 条";
+    }else{
+      $("rowsWrap").style.display = "none";
+    }
+
+    $("searchCount").textContent = "共 " + items.length + " 条";
+    observeReveals();
+    bindDetailTriggers();
+  }
+
+  /* ========== 归档 ========== */
+  function renderArchive(){
+    var shelf = $("archiveShelf");
+    shelf.innerHTML = "";
+    DATE_KEYS.forEach(function(key){
+      var day = DATA[key];
+      if(!day) return;
+      var b = document.createElement("button");
+      b.className = "date-slip";
+      b.type = "button";
+      b.setAttribute("aria-current", key === state.dateKey ? "true" : "false");
+      b.innerHTML =
+        '<div><div class="d">' + esc(day.label) + '</div><div class="w mono">' + esc(day.weekday) + ' · ' + esc(day.full) + '</div></div>' +
+        '<div class="n mono">' + day.items.length + ' 条教育热点</div>';
+      b.addEventListener("click", function(){ switchDay(key); });
+      shelf.appendChild(b);
+    });
+  }
+
+  /* ========== 详情 ========== */
+  function findItem(id){
+    var found = null;
+    Object.keys(DATA).forEach(function(k){
+      DATA[k].items.forEach(function(it){ if(it.id === id) found = it; });
+    });
+    return found;
+  }
+
+  function openDetail(id){
+    var it = findItem(id);
+    if(!it) return;
+    state.view = "detail";
+    state.detailId = id;
+
+    var dayItems = currentDay() ? currentDay().items : [];
+    var pos = 0;
+    dayItems.forEach(function(x,i){ if(x.id === id) pos = i; });
+    $("detailIndex").textContent = dayItems.length
+      ? "ITEM " + (pos < 9 ? "0" : "") + (pos + 1) + " / " + dayItems.length : "";
+
+    $("detailMain").innerHTML =
+      '<div class="detail-meta-strip mono">' +
+        '<span>来源 <b>' + esc(it.source) + '</b></span>' +
+        '<span>发布 <b>' + esc(fmtTime(it.published)) + '</b></span>' +
+        '<span>分类 <b>' + esc(it.category) + '</b></span>' +
+        (it.region ? '<span>地域 <b>' + esc(it.region) + '</b></span>' : '') +
+      '</div>' +
+      '<h2 id="detailTitle">' + esc(it.title) + '</h2>' +
+      '<p class="detail-summary">' + esc(it.summary) + '</p>' +
+      (it.image
+        ? '<figure class="detail-figure"><img src="' + esc(it.image) + '" alt="' + esc(it.imageAlt || it.title) + '" loading="lazy"><figcaption class="mono">场景示意图 / Unsplash</figcaption></figure>'
+        : '') +
+      '<div class="points-head mono">KEY POINTS / 内容要点</div>' +
+      '<ol class="points">' +
+        (it.points || []).map(function(p,i){
+          return '<li><span class="num mono">0' + (i+1) + '</span><span>' + esc(p) + '</span></li>';
+        }).join("") +
+      '</ol>' +
+      '<div class="detail-cta">' + extLink(it, "text-btn", "查看原文") +
+        '<button class="action-link" type="button" id="detailBack2">返回今日简报<span class="rule" aria-hidden="true"></span></button>' +
+      '</div>';
+
+    $("detailScope").textContent = it.scope;
+
+    var related = [];
+    if(currentDay()){
+      related = currentDay().items.filter(function(x){ return x.id !== it.id && x.category === it.category; }).slice(0,3);
+      if(!related.length) related = currentDay().items.filter(function(x){ return x.id !== it.id; }).slice(0,3);
+    }
+    $("detailRelated").innerHTML = related.map(function(r){
+      return '<button class="rel-item" type="button" data-detail="' + esc(r.id) + '">' +
+        '<span class="mono">' + esc(r.category) + ' · ' + esc(fmtTime(r.published)) + '</span>' +
+        '<strong>' + esc(r.title) + '</strong></button>';
+    }).join("");
+
+    $("detailView").hidden = false;
+    $("feedSection").style.display = "none";
+    bindDetailTriggers();
+    $("detailBack2").addEventListener("click", closeDetail);
+    $("detailView").scrollIntoView({behavior:"smooth", block:"start"});
+    $("detailBack").focus();
+  }
+
+  function closeDetail(){
+    state.view = "feed";
+    $("detailView").hidden = true;
+    $("feedSection").style.display = "";
+    $("feedSection").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function bindDetailTriggers(){
+    var nodes = document.querySelectorAll("[data-detail]");
+    Array.prototype.forEach.call(nodes, function(n){
+      if(n.__bound) return;
+      n.__bound = true;
+      n.addEventListener("click", function(){ openDetail(n.getAttribute("data-detail")); });
+    });
+  }
+
+  /* ========== 刷新：重新加载 data.js（带时间戳绕开缓存） ========== */
+  function refresh(){
+    var btn = $("refreshBtn"), label = $("refreshLabel");
+    btn.classList.add("is-spinning");
+    label.textContent = "更新中";
+    state.loading = true;
+    renderFeed();
+
+    Array.prototype.forEach.call(document.querySelectorAll(".marker"), function(m){
+      m.classList.remove("pulse"); void m.offsetWidth; m.classList.add("pulse");
+    });
+
+    var finished = false;
+    function finish(ok){
+      if(finished) return;
+      finished = true;
+      btn.classList.remove("is-spinning");
+      label.textContent = "刷新";
+      state.loading = false;
+
+      if(ok && window.EDU_DATA){
+        DATA = window.EDU_DATA;
+        DATE_KEYS = Object.keys(DATA).sort().reverse();
+        if(!DATA[state.dateKey]) state.dateKey = DATE_KEYS[0] || "";
+        state.error = false;
+        $("refreshStatus").textContent = "数据已更新 · " + ((window.EDU_META && window.EDU_META.updated) || "");
+      }else{
+        if(Object.keys(DATA).length === 0) state.error = true;
+        $("refreshStatus").textContent = "本次刷新未成功，已保留最近一次的内容";
+      }
+      renderFeed(); renderScan(); renderHeaderMeta(); renderArchive();
+    }
+
+    var s = document.createElement("script");
+    s.src = "data.js?ts=" + Date.now();
+    s.onload = function(){ finish(true); };
+    s.onerror = function(){ finish(false); };
+    document.head.appendChild(s);
+    setTimeout(function(){ finish(false); }, 8000);
+  }
+
+  /* ========== 切换日期 ========== */
+  function switchDay(key){
+    if(!DATA[key]) return;
+    state.dateKey = key;
+    state.query = "";
+    $("searchInput").value = "";
+    state.filter = "all";
+    syncFilterChips();
+
+    state.loading = true;
+    renderFeed();
+    renderHeaderMeta();
+    renderArchive();
+    closeDetail();
+
+    setTimeout(function(){
+      state.loading = false;
+      state.error = false;
+      renderFeed();
+      renderScan();
+      $("feedSection").scrollIntoView({behavior:"smooth", block:"start"});
+    }, 380);
+  }
+
+  function gotoPrevDay(){
+    var i = DATE_KEYS.indexOf(state.dateKey);
+    switchDay(DATE_KEYS[i + 1] || DATE_KEYS[i]);
+  }
+
+  function syncFilterChips(){
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+      c.setAttribute("aria-pressed", c.getAttribute("data-filter") === state.filter ? "true" : "false");
+    });
+  }
+
+  /* ========== 滚动揭示 ========== */
+  var observer = null;
+  function observeReveals(){
+    if(!("IntersectionObserver" in window)){
+      Array.prototype.forEach.call(document.querySelectorAll(".reveal"), function(n){ n.classList.add("in"); });
+      return;
+    }
+    if(observer) observer.disconnect();
+    observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var idx = e.target.parentNode ? Array.prototype.indexOf.call(e.target.parentNode.children, e.target) : 0;
+          e.target.style.transitionDelay = Math.min(idx,4) * 120 + "ms";
+          e.target.classList.add("in");
+          observer.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.18, rootMargin:"0px 0px -8% 0px"});
+    Array.prototype.forEach.call(document.querySelectorAll(".reveal:not(.in)"), function(n){ observer.observe(n); });
+  }
+
+  /* ========== 事件 ========== */
+  $("refreshBtn").addEventListener("click", refresh);
+  $("detailBack").addEventListener("click", closeDetail);
+  $("backToToday").addEventListener("click", function(){ switchDay(DATE_KEYS[0]); });
+
+  $("searchToggle").addEventListener("click", function(){
+    var bar = $("searchbar");
+    var open = bar.classList.toggle("open");
+    this.setAttribute("aria-pressed", open ? "true" : "false");
+    if(open){ $("searchInput").focus(); }
+    else{
+      $("searchInput").value = "";
+      state.query = "";
+      renderFeed();
+    }
+  });
+
+  var searchTimer = null;
+  $("searchInput").addEventListener("input", function(){
+    var v = this.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.query = v;
+      renderFeed();
+    }, 160);
+  });
+
+  $("filterBar").addEventListener("click", function(e){
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if(!chip) return;
+    state.filter = chip.getAttribute("data-filter");
+    syncFilterChips();
+    renderFeed();
+  });
+
+  $("wordmark").addEventListener("click", function(){
+    state.query = "";
+    $("searchInput").value = "";
+    state.filter = "all";
+    syncFilterChips();
+    if(state.dateKey !== DATE_KEYS[0]) switchDay(DATE_KEYS[0]);
+    else { closeDetail(); renderFeed(); }
+  });
+
+  window.addEventListener("scroll", function(){
+    $("masthead").classList.toggle("scrolled", window.scrollY > 8);
+  }, {passive:true});
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && state.view === "detail") closeDetail();
+    if(e.key === "Escape" && $("searchbar").classList.contains("open")){
+      $("searchbar").classList.remove("open");
+      $("searchToggle").setAttribute("aria-pressed","false");
+      state.query = "";
+      $("searchInput").value = "";
+      renderFeed();
+    }
+  });
+
+  /* ========== 启动 ========== */
+  renderHeaderMeta();
+  renderScan();
+  renderArchive();
+  renderFeed();
+  syncFilterChips();
+})();
+</script>
+</body>
+</html>
