@@ -228,10 +228,11 @@ NATIONAL_SOURCES = [
     },
     {
         "name": "央广网·教育",
-        "url": "https://edu.cnr.cn/",
+        "url": "https://www.cnr.cn/jy/",
         "base": "https://www.cnr.cn",
         "link_re": r"/jy/(?:[a-z]+/)*\d{8}/t\d{8}_\d+\.shtml",
         "max": 10,
+        "soft_stage": True,   # 标题常不写学段，先抓正文再按正文判断
     },
     {
         "name": "中国教育在线",
@@ -239,6 +240,7 @@ NATIONAL_SOURCES = [
         "base": "https://news.eol.cn",
         "link_re": r"/[a-z]+/\d{6}/t\d{8}_\d+\.shtml",
         "max": 12,
+        "soft_stage": True,
     },
     {
         "name": "新浪·教育",
@@ -358,8 +360,26 @@ def http_get(url, headers=None, timeout=15, retries=2):
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=_SSL_CTX) as resp:
                 raw = resp.read()
-                charset = resp.headers.get_content_charset() or "utf-8"
-                return raw.decode(charset, "replace"), resp.geturl()
+                charset = resp.headers.get_content_charset()
+                if charset:
+                    text = raw.decode(charset, "replace")
+                else:
+                    text = None
+                    for enc in ("utf-8", "gb18030"):
+                        try:
+                            text = raw.decode(enc)
+                            break
+                        except UnicodeDecodeError:
+                            continue
+                    if text is None:
+                        text = raw.decode("utf-8", "replace")
+                # 有些站点（如央广网）声明 GBK 但响应头不带 charset，解出来全是乱码
+                if text.count("\ufffd") > 8:
+                    try:
+                        text = raw.decode("gb18030")
+                    except UnicodeDecodeError:
+                        pass
+                return text, resp.geturl()
         except Exception as e:  # noqa: BLE001
             last_err = e
             time.sleep(1.2 * (i + 1))
@@ -912,7 +932,7 @@ def fetch_national_sources():
             if not (6 <= len(text) <= 60):
                 continue
             # 先按标题预筛学段，命中基础教育才去抓正文，省下大量无效请求
-            if not stage_ok(text, ""):
+            if not src.get("soft_stage") and not stage_ok(text, ""):
                 continue
             link = urllib.parse.urljoin(src["base"], href)
             if link in seen:
@@ -1144,12 +1164,16 @@ class _LinkChecker(object):
         return self.cache
 
 
-def verify_days(days, timeout=8, workers=12):
+def verify_days(days, timeout=12, workers=12):
     """丢掉打不开的原文链接（含 Google 新闻跳转链），并移除因此变空的日期。"""
     urls = sorted({it.get("url") for d in days.values() for it in d.get("items", [])})
     if not urls:
         return days, 0
     cache = _LinkChecker(timeout=timeout, workers=workers).check(urls)
+    if os.environ.get("VERIFY_DEBUG"):
+        for u in urls:
+            if not cache.get(u):
+                print("  [丢弃] %s" % u)
     dropped = 0
     out = {}
     for key, day in days.items():
