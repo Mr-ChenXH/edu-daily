@@ -220,6 +220,13 @@ NATIONAL_SOURCES = [
         "max": 8,
     },
     {
+        "name": "中国网·教育",
+        "url": "http://edu.china.com.cn/",
+        "base": "http://edu.china.com.cn",
+        "link_re": r"/20\d{2}-\d{2}/\d{2}/content_\d+\.s?html",
+        "max": 10,
+    },
+    {
         "name": "北京市教委",
         "url": "https://jw.beijing.gov.cn/",
         "base": "https://jw.beijing.gov.cn/",
@@ -1069,6 +1076,11 @@ def merge_days(old_days, new_days, keep_days, run_dt, max_per_day):
 
 GOOGLE_REDIRECT_HOSTS = ("news.google.com", "google.com/rss", "googleusercontent.com")
 
+# 额外拉黑的站点：这些域名在部分国内网络下打不开（例如校园网/CERNET 出口被限），
+# 用环境变量 BLOCK_HOSTS 覆盖，逗号分隔；设成空字符串即不拉黑任何站点。
+BLOCK_HOSTS = tuple(h.strip().lower() for h in
+                    os.environ.get("BLOCK_HOSTS", "www.jyb.cn").split(",") if h.strip())
+
 
 class _LinkChecker(object):
     """并发探测原文链接是否可打开，结果缓存在实例内，避免重复请求。"""
@@ -1081,6 +1093,9 @@ class _LinkChecker(object):
     def _one(self, url):
         low = url.lower()
         for bad in GOOGLE_REDIRECT_HOSTS:
+            if bad in low:
+                return False
+        for bad in BLOCK_HOSTS:
             if bad in low:
                 return False
         try:
