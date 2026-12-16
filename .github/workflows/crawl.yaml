@@ -22,6 +22,10 @@ jobs:
         env:
           WEIBO_COOKIE: ${{ secrets.WEIBO_COOKIE }}
           SOGOU_COOKIE: ${{ secrets.SOGOU_COOKIE }}
+          USE_GOOGLE_NEWS: "0"   # Google 新闻的跳转链国内打不开，关闭
+          USE_BAIDU_NEWS: "0"    # 百度资讯易触发验证码
+          USE_WEIBO: "0"         # 微博需真实浏览器环境，默认关闭
+          VERIFY_LINKS: "1"      # 抓完逐条校验原文链接，打不开的直接丢弃
         run: python crawler.py --out-dir .
         # 只要江苏内容：run: python crawler.py --out-dir . --region-only
         # Cookie 请在仓库 Settings → Secrets and variables → Actions 里添加
