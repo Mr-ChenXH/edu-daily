@@ -1,0 +1,9 @@
+# 本地 Cookie，含登录凭证，禁止提交
+cookies.env
+
+# 运行时产物（如需提交数据请删掉这两行）
+# data.js
+# data.json
+
+__pycache__/
+*.pyc
