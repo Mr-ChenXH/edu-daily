@@ -14,6 +14,7 @@
 :root{
   --canvas:#F3F0E8;
   --surface:#FFFDF8;
+  --band:#EDE9DF;
   --ink:#202B2D;
   --ink-muted:#697275;
   --line:#B9C0BE;
@@ -33,6 +34,7 @@
   --pad:48px;
   --gutter:24px;
   --header-h:72px;
+  --rail-h:60px;
 
   --ease-out:cubic-bezier(0.16,1,0.3,1);
   --ease-drop:cubic-bezier(0.22,1,0.36,1);
@@ -59,7 +61,6 @@ h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;}
 p{margin:0;}
 :focus-visible{outline:2px solid var(--voltage-secondary);outline-offset:3px;}
 
-/* paper grain */
 body::before{
   content:"";
   position:fixed;inset:0;
@@ -82,9 +83,14 @@ body::before{
 .caption{font-size:12px;line-height:1.35;color:var(--ink-muted);}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 
+/* 全宽色带，用于分区 */
+.band{width:100%;}
+.band-canvas{background:var(--canvas);}
+.band-tint{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
 /* ============ HEADER ============ */
 .masthead{
-  position:sticky;top:0;z-index:100;
+  position:sticky;top:0;z-index:120;
   background:var(--canvas);
   border-bottom:1px solid var(--line);
   transition:background .25s ease, backdrop-filter .25s ease;
@@ -146,15 +152,63 @@ body::before{
 .searchbar input:focus{outline:none;border-bottom-color:var(--voltage-secondary);}
 .search-count{color:var(--ink-muted);white-space:nowrap;}
 
+/* ============ DATE RAIL（顶部常驻日期栏） ============ */
+.date-rail{
+  position:sticky;
+  top:var(--header-h);
+  z-index:110;
+  background:var(--surface);
+  border-bottom:2px solid var(--ink);
+}
+.date-rail-inner{
+  min-height:var(--rail-h);
+  display:flex;align-items:center;gap:var(--s5);
+  padding-top:var(--s2);padding-bottom:var(--s2);
+}
+.rail-label{
+  display:flex;align-items:center;gap:var(--s2);
+  color:var(--ink-muted);flex:0 0 auto;
+}
+.rail-label .state{
+  border:1px solid var(--voltage);color:var(--voltage);padding:1px 6px;
+}
+.date-chips{
+  display:flex;align-items:stretch;gap:var(--s2);
+  overflow-x:auto;flex:1 1 auto;
+  padding:var(--s1) 0;
+  scrollbar-width:thin;
+  scroll-snap-type:x proximity;
+}
+.date-chip{
+  flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:var(--s2) var(--s3);
+  border:1px solid var(--line);
+  background:var(--canvas);
+  scroll-snap-align:start;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease;
+}
+.date-chip:hover{border-color:var(--ink);transform:translateY(-1px);}
+.date-chip .dc-d{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:.04em;}
+.date-chip .dc-w{color:var(--ink-muted);}
+.date-chip .dc-n{color:var(--voltage-secondary);}
+.date-chip.is-current{
+  border:2px solid var(--voltage-secondary);
+  background:var(--surface);
+}
+.date-chip.is-current .dc-d{color:var(--voltage);}
+.date-chip.is-current .dc-w{color:var(--ink);}
+.rail-today{flex:0 0 auto;}
+
 /* ============ HERO ============ */
 .hero{
-  min-height:calc(100vh - var(--header-h));
   padding-top:var(--s7);
   padding-bottom:var(--s7);
   align-content:start;
 }
 .hero-left{grid-column:1 / span 7;display:flex;flex-direction:column;}
-.hero-right{grid-column:8 / span 5;display:flex;flex-direction:column;}
+.hero-right{grid-column:8 / span 5;display:flex;flex-direction:column;
+  border-left:1px solid var(--line);padding-left:var(--s6);}
 .eyebrow{display:flex;align-items:center;gap:var(--s3);color:var(--voltage);margin-bottom:var(--s5);}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);}
 .hero h1{
@@ -172,13 +226,6 @@ body::before{
   max-width:52ch;font-size:16px;line-height:1.75;
 }
 .briefing-note strong{font-weight:700;}
-.day-notice{
-  margin-top:var(--s5);display:none;align-items:center;gap:var(--s3);
-  padding:var(--s3) var(--s4);
-  border:1px solid var(--line);background:var(--surface);font-size:14px;
-}
-.day-notice.show{display:flex;}
-.day-notice .mono{color:var(--voltage);}
 .stamp-wrap{margin-top:var(--s6);display:flex;align-items:flex-end;gap:var(--s5);flex-wrap:wrap;}
 .stamp{
   border:1px solid var(--voltage);color:var(--voltage);
@@ -192,13 +239,28 @@ body::before{
 .stamp-meta .mono + .mono{margin-top:var(--s1);color:var(--voltage-secondary);}
 .refresh-status{color:var(--voltage) !important;min-height:15px;margin-top:var(--s2);}
 
-/* daily scan */
-.scan-panel{border-top:2px solid var(--ink);padding-top:var(--s4);margin-top:var(--s2);}
-.scan-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:var(--s4);}
-.scan-head h2{font-size:20px;}
+/* 本期概览（右栏） */
+.overview-title{
+  display:flex;align-items:center;gap:var(--s3);
+  margin-bottom:var(--s4);
+}
+.overview-title h2{font-size:20px;}
+.overview-title::after{content:"";flex:1;height:1px;background:var(--line);}
 .live-tag{display:inline-flex;align-items:center;gap:var(--s2);color:var(--voltage);}
 .live-dot{width:6px;height:6px;background:var(--voltage);border-radius:50%;animation:blink 2.4s ease-in-out infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.stat-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--line);border:1px solid var(--line);
+  margin-bottom:var(--s5);
+}
+.stat-cell{background:var(--surface);padding:var(--s3) var(--s4);}
+.stat-cell .num{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;}
+.stat-cell .num.v{color:var(--voltage);}
+.stat-cell .num.t{color:var(--voltage-secondary);}
+.stat-cell .lab{color:var(--ink-muted);}
+
 .scan-list li{
   display:grid;grid-template-columns:14px 1fr auto auto;
   align-items:center;gap:var(--s3);
@@ -217,7 +279,7 @@ body::before{
 .marker.teal{background:var(--voltage-secondary);}
 .marker.pulse{animation:markerPulse .26s ease-out;}
 @keyframes markerPulse{from{transform:scale(1)}50%{transform:scale(2.1)}to{transform:scale(1)}}
-.scan-key{font-size:16px;font-weight:500;}
+.scan-key{font-size:15px;font-weight:500;}
 .scan-key .tag-mark{
   background-image:linear-gradient(var(--highlight),var(--highlight));
   background-repeat:no-repeat;background-position:0 88%;
@@ -226,28 +288,33 @@ body::before{
 .scan-list li:hover .scan-key .tag-mark{background-size:100% .5em;}
 .scan-count{color:var(--ink-muted);}
 .scan-state{color:var(--voltage-secondary);text-align:right;}
-.hero-figure{margin-top:var(--s5);border:1px solid var(--line);}
-.hero-figure img{width:100%;height:180px;object-fit:cover;filter:saturate(.92) contrast(1.02);}
-.hero-figure figcaption{padding:var(--s2) var(--s3);border-top:1px solid var(--line);background:var(--surface);color:var(--ink-muted);}
 
-/* ============ SECTION HEADS ============ */
+/* ============ SECTION HEADS（分区编号） ============ */
 .section-head{
   display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s5);
-  padding-bottom:var(--s3);border-bottom:2px solid var(--ink);margin-bottom:var(--s6);
+  padding-bottom:var(--s4);
+  border-bottom:2px solid var(--ink);
+  margin-bottom:var(--s6);
 }
+.sh-left{display:flex;align-items:flex-start;gap:var(--s4);}
+.sh-num{
+  font-family:var(--mono);font-size:28px;font-weight:500;letter-spacing:.04em;
+  color:var(--voltage);line-height:1;padding-top:4px;
+}
+.sh-eyebrow{color:var(--ink-muted);margin-bottom:var(--s2);}
 .section-head h2{font-size:32px;line-height:1.15;}
 .filters{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;}
 .chip{
   min-height:36px;padding:var(--s1) var(--s3);
   border:1px solid var(--line);
   font-family:var(--sans);font-size:12px;color:var(--ink-muted);
+  background:var(--surface);
   transition:all .2s ease;
 }
 .chip:hover{border-color:var(--ink);color:var(--ink);}
-.chip[aria-pressed="true"]{border-color:var(--voltage-secondary);color:var(--voltage-secondary);border-bottom-width:2px;}
+.chip[aria-pressed="true"]{border-color:var(--voltage-secondary);color:var(--voltage-secondary);border-bottom-width:2px;background:var(--canvas);}
 
 /* ============ FEED ============ */
-.feed{padding-top:var(--s7);padding-bottom:var(--s8);}
 .feed-grid{align-items:start;}
 .lead{
   grid-column:1 / span 7;
@@ -305,7 +372,6 @@ body::before{
 }
 
 /* ============ ROW LIST ============ */
-.rows-wrap{margin-top:var(--s8);}
 .rows-head{
   display:grid;grid-template-columns:56px 2fr 1fr 180px 130px 96px;gap:var(--s4);
   padding-bottom:var(--s2);border-bottom:1px solid var(--ink);color:var(--ink-muted);
@@ -331,29 +397,61 @@ body::before{
 .row-action .link-icon{transition:transform .22s ease-out;}
 .row-action:hover .link-icon{transform:translateX(4px);}
 
-/* ============ DETAIL ============ */
-.detail{padding-top:var(--s6);padding-bottom:var(--s8);}
-.detail-inner{background:var(--surface);border:1px solid var(--line);}
-.detail-back{grid-column:1 / span 3;padding:var(--s5);}
-.detail-main{grid-column:4 / span 6;padding:var(--s5) var(--s5) var(--s7);}
-.detail-aside{grid-column:10 / span 3;padding:var(--s5);border-left:1px solid var(--line);}
-.back-link{display:inline-flex;align-items:center;gap:var(--s2);color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;min-height:44px;}
+/* ============ DETAIL（右侧滑出面板） ============ */
+.detail-overlay{
+  position:fixed;inset:0;z-index:200;
+  display:flex;justify-content:flex-end;
+}
+.detail-overlay[hidden]{display:none;}
+.detail-backdrop{
+  position:absolute;inset:0;
+  background:rgba(30,41,43,.55);
+  animation:fadeIn .3s ease both;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.detail-panel{
+  position:relative;
+  width:min(780px,100%);
+  height:100%;
+  overflow-y:auto;
+  background:var(--surface);
+  border-left:2px solid var(--ink);
+  padding:var(--s5) var(--s6) var(--s7);
+  animation:panelIn .38s var(--ease-drop) both;
+}
+@keyframes panelIn{from{transform:translateX(48px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+.detail-top{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding-bottom:var(--s4);border-bottom:1px solid var(--line);
+  position:sticky;top:calc(var(--s5) * -1);
+  background:var(--surface);
+  padding-top:var(--s2);
+  z-index:2;
+}
+.back-link{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  color:var(--ink);font-family:var(--sans);font-size:14px;font-weight:500;min-height:44px;
+}
 .back-link:hover{color:var(--voltage-secondary);}
 .detail-meta-strip{
   display:flex;flex-wrap:wrap;gap:var(--s5);
-  padding-bottom:var(--s4);border-bottom:1px solid var(--line);margin-bottom:var(--s5);color:var(--ink-muted);
+  padding:var(--s4) 0;border-bottom:1px solid var(--line);color:var(--ink-muted);
 }
 .detail-meta-strip b{color:var(--voltage-secondary);font-weight:500;}
-.detail h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.15;margin-bottom:var(--s5);}
+.detail-panel h2{
+  font-family:var(--serif);
+  font-size:clamp(26px,3.2vw,40px);
+  line-height:1.2;margin:var(--s5) 0;
+}
 .detail-figure{margin:var(--s5) 0;border:1px solid var(--line);}
 .detail-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;}
 .detail-figure figcaption{padding:var(--s2) var(--s3);border-top:1px solid var(--line);color:var(--ink-muted);}
 .detail-summary{
-  font-size:18px;line-height:1.8;
+  font-size:17px;line-height:1.8;
   border-left:2px solid var(--highlight);
   padding-left:var(--s4);margin-bottom:var(--s6);
 }
-.points-head{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s4);color:var(--voltage);}
+.points-head{display:flex;align-items:center;gap:var(--s3);margin:var(--s5) 0 var(--s4);color:var(--voltage);}
 .points-head::after{content:"";flex:1;height:1px;background:var(--line);}
 .points li{
   display:grid;grid-template-columns:48px 1fr;gap:var(--s3);
@@ -362,18 +460,22 @@ body::before{
 .points li:first-child{border-top:1px solid var(--line);}
 .points .num{color:var(--voltage);padding-top:4px;}
 .detail-cta{margin-top:var(--s6);display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;}
-.aside-title{color:var(--ink-muted);padding-bottom:var(--s2);border-bottom:1px solid var(--ink);margin-bottom:var(--s4);}
+.aside-title{color:var(--ink-muted);padding-bottom:var(--s2);border-bottom:1px solid var(--ink);margin:var(--s6) 0 var(--s4);}
 .rel-item{display:block;width:100%;text-align:left;padding:var(--s3) 0;border-bottom:1px solid var(--line);}
 .rel-item .mono{color:var(--ink-muted);display:block;margin-bottom:var(--s1);}
 .rel-item strong{font-family:var(--serif);font-size:16px;line-height:1.4;font-weight:700;}
 .rel-item:hover strong{color:var(--voltage-secondary);}
+.detail-scope{color:var(--ink);}
 
 /* ============ ARCHIVE ============ */
-.archive{padding-top:var(--s8);padding-bottom:var(--s8);border-top:1px solid var(--line);}
 .archive-heading{grid-column:1 / span 4;}
 .archive-heading h2{font-size:32px;line-height:1.15;margin-bottom:var(--s4);}
 .archive-heading p{color:var(--ink-muted);font-size:15px;max-width:32ch;}
-.archive-heading .mono{color:var(--voltage);display:block;margin-bottom:var(--s4);}
+.archive-hint{
+  margin-top:var(--s5);padding:var(--s3) var(--s4);
+  border:1px dashed var(--voltage-secondary);color:var(--voltage-secondary);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+}
 .archive-shelf-wrap{
   grid-column:5 / span 8;position:relative;
   overflow-x:auto;overflow-y:hidden;padding-bottom:var(--s4);scrollbar-width:thin;
@@ -468,12 +570,12 @@ body::before{
 /* ============ RESPONSIVE ============ */
 @media (max-width:1199px){
   :root{--pad:24px;--gutter:20px;}
+  .hero-left{grid-column:1 / span 12;}
+  .hero-right{grid-column:1 / span 12;border-left:none;border-top:1px solid var(--line);
+    padding-left:0;padding-top:var(--s6);margin-top:var(--s6);}
   .lead{grid-column:1 / span 12;}
   .support-stack{grid-column:1 / span 12;flex-direction:row;}
   .support-card{flex:1;}
-  .detail-back{grid-column:1 / span 12;border-bottom:1px solid var(--line);}
-  .detail-main{grid-column:1 / span 12;}
-  .detail-aside{grid-column:1 / span 12;border-left:none;border-top:1px solid var(--line);}
   .archive-heading{grid-column:1 / span 12;margin-bottom:var(--s6);}
   .archive-shelf-wrap{grid-column:1 / span 12;}
   .foot-brand{grid-column:1 / span 12;margin-bottom:var(--s6);}
@@ -484,9 +586,7 @@ body::before{
   .news-row{grid-template-columns:48px 2fr 110px 150px 110px 90px;}
 }
 @media (max-width:899px){
-  .hero{min-height:0;padding-top:var(--s6);}
-  .hero-left{grid-column:1 / span 12;}
-  .hero-right{grid-column:1 / span 12;margin-top:var(--s7);}
+  .hero{padding-top:var(--s6);}
   .hero h1{font-size:clamp(38px,9vw,58px);}
   .support-stack{flex-direction:column;}
   .rows-head{display:none;}
@@ -495,9 +595,10 @@ body::before{
   .row-action{justify-self:start;}
   .lead h3{font-size:28px;}
   .section-head{flex-direction:column;align-items:flex-start;gap:var(--s4);}
+  .detail-panel{width:100%;border-left:none;padding:var(--s4) var(--s4) var(--s7);}
 }
 @media (max-width:599px){
-  :root{--pad:16px;--gutter:16px;--header-h:56px;}
+  :root{--pad:16px;--gutter:16px;--header-h:56px;--rail-h:52px;}
   .head-date{display:none;}
   .wordmark{font-size:17px;}
   .masthead-inner{gap:var(--s3);}
@@ -507,10 +608,11 @@ body::before{
   .lead-body{padding:var(--s4);}
   .lead h3{font-size:24px;}
   .meta-row{grid-template-columns:88px 1fr;}
-  .detail-main,.detail-back,.detail-aside{padding:var(--s4);}
   .date-slip{flex:0 0 78vw;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
   .foot-registry,.foot-scope,.foot-updated{grid-column:1 / span 12;margin-bottom:var(--s5);}
   .stamp{font-size:18px;}
+  .rail-label .txt{display:none;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{
@@ -554,81 +656,114 @@ body::before{
   </div>
 </header>
 
+<!-- ================= DATE RAIL（常驻日期栏） ================= -->
+<div class="date-rail" id="dateRail">
+  <div class="shell date-rail-inner">
+    <div class="rail-label mono">
+      <span class="txt">日期 / DATE</span>
+      <span class="state" id="railState" hidden>往日</span>
+    </div>
+    <div class="date-chips" id="dateChips" role="tablist" aria-label="选择日期"></div>
+    <button class="text-btn ghost rail-today" id="railToday">回到今天</button>
+  </div>
+</div>
+
 <main id="top">
 
   <!-- ================= HERO ================= -->
-  <section class="shell grid12 hero" aria-labelledby="heroTitle">
-    <div class="hero-left">
-      <div class="eyebrow mono">TODAY&rsquo;S BRIEFING / 今日教育简报</div>
-      <h1 id="heroTitle" class="clip-reveal">
-        <span class="line"><span class="clip-inner">教育现场</span></span>
-        <span class="line"><span class="clip-inner">今日有这些<span class="accent">变化</span></span></span>
-      </h1>
-      <p class="briefing-note">
-        从政策发布到课堂实践，快速了解<strong>今日教育热点</strong>。聚焦<strong>基础教育（幼儿园与义务教育阶段）</strong>，关注学前教育、义务教育、教师发展与家庭教育，<strong>聚焦江苏</strong>。内容整理自公开报道，点击「查看原文」跳转来源页面。
-      </p>
+  <section class="band band-canvas">
+    <div class="shell grid12 hero" aria-labelledby="heroTitle">
+      <div class="hero-left">
+        <div class="eyebrow mono">TODAY&rsquo;S BRIEFING / 今日教育简报</div>
+        <h1 id="heroTitle" class="clip-reveal">
+          <span class="line"><span class="clip-inner">教育现场</span></span>
+          <span class="line"><span class="clip-inner">今日有这些<span class="accent">变化</span></span></span>
+        </h1>
+        <p class="briefing-note">
+          从政策发布到课堂实践，快速了解<strong>今日教育热点</strong>。聚焦<strong>基础教育（幼儿园与义务教育阶段）</strong>，关注学前教育、义务教育、教师发展与家庭教育，<strong>聚焦江苏</strong>。内容整理自公开报道，点击「查看原文」跳转来源页面。
+        </p>
 
-      <div class="day-notice" id="dayNotice" role="status">
-        <span class="mono" id="dayNoticeDate">--</span>
-        <span id="dayNoticeText">正在查看往日归档。</span>
-        <button class="text-btn ghost" id="backToToday" style="margin-left:auto;">回到今天</button>
-      </div>
-
-      <div class="stamp-wrap">
-        <div class="stamp" id="dateStamp">
-          <span id="stampDate">--</span>
-          <small>DAILY INDEX</small>
-        </div>
-        <div class="stamp-meta">
-          <span class="mono">本期收录 <b id="stampCount">--</b> 条 · 幼儿园 <b id="stampEdu">--</b> 条 · 义务教育 <b id="stampYw">--</b> 条 · 江苏 <b id="stampJs">--</b> 条</span>
-          <span class="mono">数据同步 <b id="stampUpdated">--</b></span>
-          <div class="mono refresh-status" id="refreshStatus" role="status"></div>
+        <div class="stamp-wrap">
+          <div class="stamp" id="dateStamp">
+            <span id="stampDate">--</span>
+            <small>DAILY INDEX</small>
+          </div>
+          <div class="stamp-meta">
+            <span class="mono">数据同步 <b id="stampUpdated">--</b></span>
+            <div class="mono refresh-status" id="refreshStatus" role="status"></div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <aside class="hero-right" aria-labelledby="scanTitle">
-      <div class="scan-panel">
-        <div class="scan-head">
-          <h2 id="scanTitle">今日扫描</h2>
+      <aside class="hero-right" aria-labelledby="overviewTitle">
+        <div class="overview-title">
+          <h2 id="overviewTitle">本期概览</h2>
           <span class="live-tag mono"><span class="live-dot"></span>LIVE INDEX</span>
         </div>
-        <ul class="scan-list" id="scanList"></ul>
-      </div>
 
-      <figure class="hero-figure">
-        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=70"
-             alt="教室黑板前的教学场景" width="1200" height="675" loading="eager">
-        <figcaption class="mono">场景示意图 / Unsplash</figcaption>
-      </figure>
-    </aside>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <div class="num v" id="statEdu">--</div>
+            <div class="lab mono">幼儿园 / 学前教育</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num t" id="statYw">--</div>
+            <div class="lab mono">义务教育 / 基础教育</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num" id="statJs">--</div>
+            <div class="lab mono">江苏相关</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num" id="statAll">--</div>
+            <div class="lab mono">本期合计</div>
+          </div>
+        </div>
+
+        <div class="overview-title" style="margin-top:var(--s5);">
+          <h2>今日扫描</h2>
+        </div>
+        <ul class="scan-list" id="scanList"></ul>
+      </aside>
+    </div>
   </section>
 
-  <!-- ================= FEED ================= -->
-  <section class="shell feed" id="feedSection" aria-labelledby="feedTitle">
-    <div class="section-head">
-      <div>
-        <div class="mono" style="color:var(--voltage);margin-bottom:var(--s2);">BRIEFING FEED / 今日简报</div>
-        <h2 id="feedTitle">今日教育热点</h2>
+  <!-- ================= 01 今日简报 ================= -->
+  <section class="band band-canvas" id="feedSection" aria-labelledby="feedTitle" style="padding-top:var(--s7);padding-bottom:var(--s8);">
+    <div class="shell">
+      <div class="section-head">
+        <div class="sh-left">
+          <span class="sh-num">01</span>
+          <div>
+            <div class="sh-eyebrow mono">BRIEFING FEED / 今日简报</div>
+            <h2 id="feedTitle">今日教育热点</h2>
+          </div>
+        </div>
+        <div class="filters" id="filterBar" role="group" aria-label="按分类筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="江苏" aria-pressed="false">江苏</button>
+          <button class="chip" data-filter="学前教育" aria-pressed="false">学前教育</button>
+          <button class="chip" data-filter="义务教育" aria-pressed="false">义务教育</button>
+          <button class="chip" data-filter="教育政策" aria-pressed="false">教育政策</button>
+          <button class="chip" data-filter="教师发展" aria-pressed="false">教师发展</button>
+          <button class="chip" data-filter="家庭教育" aria-pressed="false">家庭教育</button>
+        </div>
       </div>
-      <div class="filters" id="filterBar" role="group" aria-label="按分类筛选">
-        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
-        <button class="chip" data-filter="江苏" aria-pressed="false">江苏</button>
-        <button class="chip" data-filter="学前教育" aria-pressed="false">学前教育</button>
-        <button class="chip" data-filter="义务教育" aria-pressed="false">义务教育</button>
-        <button class="chip" data-filter="教育政策" aria-pressed="false">教育政策</button>
-        <button class="chip" data-filter="教师发展" aria-pressed="false">教师发展</button>
-        <button class="chip" data-filter="家庭教育" aria-pressed="false">家庭教育</button>
-      </div>
+
+      <div class="grid12 feed-grid" id="feedGrid" aria-live="polite"></div>
     </div>
+  </section>
 
-    <div class="grid12 feed-grid" id="feedGrid" aria-live="polite"></div>
-
-    <div class="rows-wrap" id="rowsWrap">
-      <div class="section-head" style="margin-bottom:var(--s5);">
-        <div>
-          <div class="mono" style="color:var(--ink-muted);margin-bottom:var(--s2);">MORE STORIES / 其余条目</div>
-          <h2 style="font-size:24px;">更多教育动态</h2>
+  <!-- ================= 02 更多动态 ================= -->
+  <section class="band band-tint" id="rowsSection" style="padding-top:var(--s7);padding-bottom:var(--s8);">
+    <div class="shell">
+      <div class="section-head">
+        <div class="sh-left">
+          <span class="sh-num">02</span>
+          <div>
+            <div class="sh-eyebrow mono">MORE STORIES / 其余条目</div>
+            <h2 style="font-size:28px;">更多教育动态</h2>
+          </div>
         </div>
         <div class="mono" id="rowsMeta" style="color:var(--ink-muted);"></div>
       </div>
@@ -639,39 +774,46 @@ body::before{
     </div>
   </section>
 
-  <!-- ================= DETAIL ================= -->
-  <section class="shell detail grid12" id="detailView" hidden aria-labelledby="detailTitle">
-    <div class="detail-inner grid12" style="grid-column:1 / span 12;">
-      <div class="detail-back">
-        <button class="back-link" id="detailBack">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
-          返回今日简报
-        </button>
-        <div class="mono" style="color:var(--ink-muted);margin-top:var(--s5);" id="detailIndex"></div>
+  <!-- ================= 03 往日归档 ================= -->
+  <section class="band band-canvas" aria-labelledby="archiveTitle" style="padding-top:var(--s8);padding-bottom:var(--s8);">
+    <div class="shell grid12">
+      <div class="archive-heading">
+        <div class="sh-left" style="margin-bottom:var(--s4);">
+          <span class="sh-num">03</span>
+          <div>
+            <div class="sh-eyebrow mono">ARCHIVE / 往日归档</div>
+            <h2 id="archiveTitle">往日归档</h2>
+          </div>
+        </div>
+        <p>按日期查看过去的教育热点。每一天都是一份独立的简报，随时可以翻回。</p>
+        <div class="archive-hint">提示：页面顶部的「日期 / DATE」栏可随时快速切换，无需滑到底部</div>
       </div>
-      <article class="detail-main" id="detailMain"></article>
-      <aside class="detail-aside">
-        <div class="aside-title mono">RELATED / 相关阅读</div>
-        <div id="detailRelated"></div>
-        <div class="aside-title mono" style="margin-top:var(--s6);">SCOPE / 影响范围</div>
-        <p class="caption" id="detailScope" style="color:var(--ink);"></p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ================= ARCHIVE ================= -->
-  <section class="shell grid12 archive" aria-labelledby="archiveTitle">
-    <div class="archive-heading">
-      <span class="mono">ARCHIVE / 往日归档</span>
-      <h2 id="archiveTitle">往日归档</h2>
-      <p>按日期查看过去的教育热点。每一天都是一份独立的简报，随时可以翻回。</p>
-    </div>
-    <div class="archive-shelf-wrap">
-      <div class="archive-shelf" id="archiveShelf"></div>
+      <div class="archive-shelf-wrap">
+        <div class="archive-shelf" id="archiveShelf"></div>
+      </div>
     </div>
   </section>
 
 </main>
+
+<!-- ================= DETAIL（右侧滑出面板） ================= -->
+<div class="detail-overlay" id="detailView" hidden>
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-top">
+      <button class="back-link" id="detailBack">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+        返回简报
+      </button>
+      <div class="mono" id="detailIndex" style="color:var(--ink-muted);"></div>
+    </div>
+    <article id="detailMain"></article>
+    <div class="aside-title mono">RELATED / 相关阅读</div>
+    <div id="detailRelated"></div>
+    <div class="aside-title mono">SCOPE / 影响范围</div>
+    <p class="detail-scope caption" id="detailScope"></p>
+  </div>
+</div>
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
@@ -863,7 +1005,7 @@ body::before{
     });
   }
 
-  /* ========== 头部 / 图章 ========== */
+  /* ========== 头部 / 概览 / 图章 ========== */
   function renderHeaderMeta(){
     var day = currentDay();
     if(!day){
@@ -872,20 +1014,18 @@ body::before{
     }
     $("headDate").textContent = day.full + " · " + day.fullWeek;
     $("stampDate").textContent = day.label + " / " + day.weekday;
-    $("stampCount").textContent = day.items.length;
-    $("stampEdu").textContent = day.items.filter(function(i){ return i.category === "学前教育"; }).length;
-    $("stampYw").textContent = day.items.filter(function(i){ return i.category === "义务教育"; }).length;
-    $("stampJs").textContent = day.items.filter(function(i){ return i.region === "江苏"; }).length;
+    $("statEdu").textContent = day.items.filter(function(i){ return i.category === "学前教育"; }).length;
+    $("statYw").textContent = day.items.filter(function(i){ return i.category === "义务教育"; }).length;
+    $("statJs").textContent = day.items.filter(function(i){ return i.region === "江苏"; }).length;
+    $("statAll").textContent = day.items.length;
     $("stampUpdated").textContent = (window.EDU_META && window.EDU_META.updated) || day.updated;
     $("footUpdated").textContent = (window.EDU_META && window.EDU_META.updated) || day.updated;
 
-    var notice = $("dayNotice");
+    var railState = $("railState");
     if(state.dateKey !== DATE_KEYS[0]){
-      notice.classList.add("show");
-      $("dayNoticeDate").textContent = day.label;
-      $("dayNoticeText").textContent = "正在查看 " + day.full + " 的往日归档。";
+      railState.hidden = false;
     }else{
-      notice.classList.remove("show");
+      railState.hidden = true;
     }
   }
 
@@ -902,6 +1042,27 @@ body::before{
         '<span class="scan-count mono">' + esc(row[1]) + '</span>' +
         '<span class="scan-state mono">' + esc(row[2]) + '</span>';
       list.appendChild(li);
+    });
+  }
+
+  /* ========== 顶部日期栏 ========== */
+  function renderDateRail(){
+    var chips = $("dateChips");
+    chips.innerHTML = "";
+    DATE_KEYS.forEach(function(key){
+      var day = DATA[key];
+      if(!day) return;
+      var b = document.createElement("button");
+      b.className = "date-chip" + (key === state.dateKey ? " is-current" : "");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", key === state.dateKey ? "true" : "false");
+      b.innerHTML =
+        '<span class="dc-d">' + esc(day.label) + '</span>' +
+        '<span class="dc-w mono">' + esc(day.weekday) + '</span>' +
+        '<span class="dc-n mono">' + day.items.length + '条</span>';
+      b.addEventListener("click", function(){ switchDay(key); });
+      chips.appendChild(b);
     });
   }
 
@@ -973,6 +1134,7 @@ body::before{
   function renderFeed(){
     var grid = $("feedGrid");
     var rowList = $("rowList");
+    var rowsSection = $("rowsSection");
 
     if(state.loading){
       grid.innerHTML =
@@ -982,7 +1144,7 @@ body::before{
           '<div class="sk-status mono"><span class="live-dot"></span>正在扫描今日教育动态</div>' +
         '</div>';
       rowList.innerHTML = "";
-      $("rowsWrap").style.display = "none";
+      rowsSection.style.display = "none";
       return;
     }
 
@@ -991,17 +1153,17 @@ body::before{
         '<div class="state-box error">' +
           '<span class="mono">ERROR / 获取失败</span>' +
           '<h3>暂时无法获取今日热点，请稍后重试</h3>' +
-          '<p>数据抓取没有返回结果。可以先查看往日归档，或者运行 python crawler.py 生成 data.js 后点「重新获取」。</p>' +
+          '<p>数据抓取没有返回结果。可以先用顶部日期栏查看往日归档，或者运行 python crawler.py 生成 data.js 后点「重新获取」。</p>' +
           '<div class="state-actions">' +
             '<button class="text-btn" id="retryBtn">重新获取</button>' +
             '<button class="text-btn ghost" id="errArchiveBtn">查看往日归档</button>' +
           '</div>' +
         '</div>';
       rowList.innerHTML = "";
-      $("rowsWrap").style.display = "none";
+      rowsSection.style.display = "none";
       $("retryBtn").addEventListener("click", refresh);
       $("errArchiveBtn").addEventListener("click", function(){
-        document.querySelector(".archive").scrollIntoView({behavior:"smooth", block:"start"});
+        document.querySelector('[aria-labelledby="archiveTitle"]').scrollIntoView({behavior:"smooth", block:"start"});
       });
       return;
     }
@@ -1016,14 +1178,14 @@ body::before{
           '<h3>' + (state.query || state.filter !== "all"
               ? "没有符合条件的教育热点"
               : (isToday ? "今天没有新的教育热点" : "这一天没有收录的教育热点")) + '</h3>' +
-          '<p>可以换一个关键词，或调整分类筛选。往日的完整简报仍然保留在归档中。</p>' +
+          '<p>可以换一个关键词，或调整分类筛选。顶部日期栏可以随时切换到往日简报。</p>' +
           '<div class="state-actions">' +
             '<button class="text-btn" id="emptyPrev">查看往日</button>' +
             '<button class="text-btn ghost" id="emptyReset">清除筛选</button>' +
           '</div>' +
         '</div>';
       rowList.innerHTML = "";
-      $("rowsWrap").style.display = "none";
+      rowsSection.style.display = "none";
       $("emptyReset").addEventListener("click", function(){
         state.filter = "all"; state.query = "";
         $("searchInput").value = "";
@@ -1043,11 +1205,11 @@ body::before{
       (support.length ? '<div class="support-stack">' + support.map(supportMarkup).join("") + '</div>' : '');
 
     if(rest.length){
-      $("rowsWrap").style.display = "";
+      rowsSection.style.display = "";
       rowList.innerHTML = rest.map(rowMarkup).join("");
       $("rowsMeta").textContent = "共 " + rest.length + " 条";
     }else{
-      $("rowsWrap").style.display = "none";
+      rowsSection.style.display = "none";
     }
 
     $("searchCount").textContent = "共 " + items.length + " 条";
@@ -1055,7 +1217,7 @@ body::before{
     bindDetailTriggers();
   }
 
-  /* ========== 归档 ========== */
+  /* ========== 底部归档 ========== */
   function renderArchive(){
     var shelf = $("archiveShelf");
     shelf.innerHTML = "";
@@ -1074,7 +1236,7 @@ body::before{
     });
   }
 
-  /* ========== 详情 ========== */
+  /* ========== 详情（滑出面板） ========== */
   function findItem(id){
     var found = null;
     Object.keys(DATA).forEach(function(k){
@@ -1114,7 +1276,7 @@ body::before{
         }).join("") +
       '</ol>' +
       '<div class="detail-cta">' + extLink(it, "text-btn", "查看原文") +
-        '<button class="action-link" type="button" id="detailBack2">返回今日简报<span class="rule" aria-hidden="true"></span></button>' +
+        '<button class="action-link" type="button" id="detailBack2">返回简报<span class="rule" aria-hidden="true"></span></button>' +
       '</div>';
 
     $("detailScope").textContent = it.scope;
@@ -1131,18 +1293,16 @@ body::before{
     }).join("");
 
     $("detailView").hidden = false;
-    $("feedSection").style.display = "none";
+    document.body.style.overflow = "hidden";
     bindDetailTriggers();
     $("detailBack2").addEventListener("click", closeDetail);
-    $("detailView").scrollIntoView({behavior:"smooth", block:"start"});
     $("detailBack").focus();
   }
 
   function closeDetail(){
     state.view = "feed";
     $("detailView").hidden = true;
-    $("feedSection").style.display = "";
-    $("feedSection").scrollIntoView({behavior:"smooth", block:"start"});
+    document.body.style.overflow = "";
   }
 
   function bindDetailTriggers(){
@@ -1184,7 +1344,7 @@ body::before{
         if(Object.keys(DATA).length === 0) state.error = true;
         $("refreshStatus").textContent = "本次刷新未成功，已保留最近一次的内容";
       }
-      renderFeed(); renderScan(); renderHeaderMeta(); renderArchive();
+      renderFeed(); renderScan(); renderHeaderMeta(); renderArchive(); renderDateRail();
     }
 
     var s = document.createElement("script");
@@ -1208,6 +1368,7 @@ body::before{
     renderFeed();
     renderHeaderMeta();
     renderArchive();
+    renderDateRail();
     closeDetail();
 
     setTimeout(function(){
@@ -1254,7 +1415,10 @@ body::before{
   /* ========== 事件 ========== */
   $("refreshBtn").addEventListener("click", refresh);
   $("detailBack").addEventListener("click", closeDetail);
-  $("backToToday").addEventListener("click", function(){ switchDay(DATE_KEYS[0]); });
+  $("detailBackdrop").addEventListener("click", closeDetail);
+  $("railToday").addEventListener("click", function(){
+    if(state.dateKey !== DATE_KEYS[0]) switchDay(DATE_KEYS[0]);
+  });
 
   $("searchToggle").addEventListener("click", function(){
     var bar = $("searchbar");
@@ -1313,6 +1477,7 @@ body::before{
   /* ========== 启动 ========== */
   renderHeaderMeta();
   renderScan();
+  renderDateRail();
   renderArchive();
   renderFeed();
   syncFilterChips();
