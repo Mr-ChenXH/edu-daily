@@ -1324,10 +1324,18 @@ class _LinkChecker(object):
         return self.cache
 
 
-def verify_days(days, timeout=12, workers=12):
-    """丢掉打不开的原文链接（含 Google 新闻跳转链），并移除因此变空的日期。"""
-    urls = sorted({it.get("url") for d in days.values() for it in d.get("items", [])})
+def verify_days(days, trusted=None, timeout=12, workers=12):
+    """丢掉打不开的原文链接（含 Google 新闻跳转链），并移除因此变空的日期。
+
+    trusted：历史归档里已经收录过的链接。这些链接当初入档时校验过，
+    不同出口的网络判断会不一致（海外 runner 打不开国内站），
+    再校验一次会把本地抓到的国内稿子误删，所以直接放行。
+    """
+    trusted = trusted or set()
+    urls = sorted({it.get("url") for d in days.values() for it in d.get("items", [])
+                   if it.get("url") and it.get("url") not in trusted})
     if not urls:
+        print("  -- 链接校验：没有新增链接需要检查")
         return days, 0
     cache = _LinkChecker(timeout=timeout, workers=workers).check(urls)
     if os.environ.get("VERIFY_DEBUG"):
@@ -1337,13 +1345,14 @@ def verify_days(days, timeout=12, workers=12):
     dropped = 0
     out = {}
     for key, day in days.items():
-        keep = [it for it in day.get("items", []) if cache.get(it.get("url"))]
+        keep = [it for it in day.get("items", [])
+                if cache.get(it.get("url")) or it.get("url") in trusted]
         dropped += len(day.get("items", [])) - len(keep)
         if keep:
             day = dict(day)
             day["items"] = keep
             out[key] = day
-    print("  -- 链接校验：%d 个链接，丢弃 %d 条打不开的内容" % (len(urls), dropped))
+    print("  -- 链接校验：%d 个新链接，丢弃 %d 条打不开的内容" % (len(urls), dropped))
     return out, dropped
 
 
@@ -1422,7 +1431,8 @@ def main():
     days = merge_days(old_days, new_days, args.days, run_dt, args.max_per_day)
 
     if not args.no_verify and _flag("VERIFY_LINKS"):
-        days, _ = verify_days(days)
+        old_urls = {it.get("url") for d in old_days.values() for it in d.get("items", [])}
+        days, _ = verify_days(days, trusted=old_urls)
 
     for k in sorted(days.keys(), reverse=True):
         n_js = sum(1 for i in days[k]["items"] if i.get("region") == REGION_NAME)
