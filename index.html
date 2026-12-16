@@ -328,10 +328,23 @@ body::before{
 .stamp-tab .mono{letter-spacing:.12em;}
 .lead-body{padding:var(--s5);display:flex;flex-direction:column;flex:1;}
 .cat-stamp{display:inline-block;border:1px solid var(--voltage);color:var(--voltage);padding:2px var(--s2);margin-bottom:var(--s4);}
-.lead h3{font-size:32px;line-height:1.15;margin-bottom:var(--s4);}
+
+/* ---- 头条标题：超大字号、独占视觉焦点 ---- */
+.lead h3{
+  font-size:clamp(34px,3.6vw,52px);
+  line-height:1.2;
+  letter-spacing:.01em;
+  margin-bottom:var(--s5);
+}
 .lead h3 button{text-align:left;display:block;}
-.lead h3 button:hover{color:var(--voltage-secondary);}
-.summary{margin-bottom:var(--s5);max-width:56ch;}
+/* ---- 简介：小号灰色、窄行宽，明确退居次要 ---- */
+.summary{
+  color:var(--ink-muted);
+  font-size:15px;
+  line-height:1.8;
+  margin-bottom:var(--s5);
+  max-width:46ch;
+}
 .meta-block{border-top:1px solid var(--line);margin-top:auto;}
 .meta-row{
   display:grid;grid-template-columns:110px 1fr;gap:var(--s3);
@@ -358,10 +371,13 @@ body::before{
 }
 .support-card:hover{border-color:var(--ink);}
 .support-card .top{display:flex;align-items:center;gap:var(--s3);color:var(--ink-muted);flex-wrap:wrap;}
-.support-card h3{font-size:24px;line-height:1.25;}
+.support-card h3{font-size:27px;line-height:1.28;}
 .support-card h3 button{text-align:left;}
-.support-card h3 button:hover{color:var(--voltage-secondary);}
-.support-card p{font-size:15px;line-height:1.7;}
+.support-card p{
+  color:var(--ink-muted);
+  font-size:14px;
+  line-height:1.8;
+}
 .support-card .foot{
   display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
   margin-top:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3);
@@ -384,8 +400,10 @@ body::before{
 .news-row:hover{background:var(--surface);}
 .news-row .idx{color:var(--ink-muted);}
 .news-row:hover .idx{color:var(--voltage);}
-.row-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.35;text-align:left;}
-.row-title:hover{color:var(--voltage-secondary);}
+.row-title{
+  font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.4;
+  text-align:left;
+}
 .row-cat{color:var(--ink-muted);font-size:14px;}
 .row-src{color:var(--voltage-secondary);font-size:14px;}
 .row-date{color:var(--ink-muted);}
@@ -396,6 +414,62 @@ body::before{
 }
 .row-action .link-icon{transition:transform .22s ease-out;}
 .row-action:hover .link-icon{transform:translateX(4px);}
+
+/* ============ 标题可点击性（悬停下划线 + 箭头） ============ */
+.lead h3 button,
+.support-card h3 button,
+.row-title{
+  color:var(--ink);
+  font-weight:700;
+  position:relative;
+  padding-bottom:3px;
+  background-image:linear-gradient(var(--voltage-secondary),var(--voltage-secondary));
+  background-repeat:no-repeat;
+  background-position:0 100%;
+  background-size:0% 2px;
+  transition:color .22s ease, background-size .28s ease;
+}
+.lead h3 button:hover,
+.support-card h3 button:hover,
+.row-title:hover{
+  color:var(--voltage-secondary);
+  background-size:100% 2px;
+}
+.lead h3 button::after,
+.support-card h3 button::after,
+.row-title::after{
+  content:"→";
+  display:inline-block;
+  margin-left:12px;
+  font-family:var(--sans);
+  font-size:.55em;
+  font-weight:500;
+  color:var(--voltage);
+  opacity:0;
+  transform:translateX(-6px);
+  transition:opacity .22s ease, transform .22s ease;
+}
+.lead h3 button:hover::after,
+.support-card h3 button:hover::after,
+.row-title:hover::after{
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* 「查看原文 / 查看要点」：常驻浅下划线，悬停转青 */
+.lead-actions .action-link,
+.support-card .foot .row-action,
+.news-row .row-action{
+  text-decoration:underline;
+  text-decoration-color:var(--line);
+  text-decoration-thickness:1px;
+  text-underline-offset:5px;
+}
+.lead-actions .action-link:hover,
+.support-card .foot .row-action:hover,
+.news-row .row-action:hover{
+  text-decoration-color:var(--voltage-secondary);
+}
 
 /* ============ DETAIL（右侧滑出面板） ============ */
 .detail-overlay{
@@ -440,14 +514,17 @@ body::before{
 .detail-meta-strip b{color:var(--voltage-secondary);font-weight:500;}
 .detail-panel h2{
   font-family:var(--serif);
-  font-size:clamp(26px,3.2vw,40px);
-  line-height:1.2;margin:var(--s5) 0;
+  font-size:clamp(30px,3.8vw,46px);
+  line-height:1.22;
+  margin:var(--s5) 0;
 }
 .detail-figure{margin:var(--s5) 0;border:1px solid var(--line);}
 .detail-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;}
 .detail-figure figcaption{padding:var(--s2) var(--s3);border-top:1px solid var(--line);color:var(--ink-muted);}
 .detail-summary{
-  font-size:17px;line-height:1.8;
+  color:var(--ink-muted);
+  font-size:16px;
+  line-height:1.85;
   border-left:2px solid var(--highlight);
   padding-left:var(--s4);margin-bottom:var(--s6);
 }
@@ -593,7 +670,9 @@ body::before{
   .news-row{grid-template-columns:1fr;gap:var(--s2);padding:var(--s5) 0;}
   .news-row .idx{margin-bottom:var(--s1);}
   .row-action{justify-self:start;}
-  .lead h3{font-size:28px;}
+  .lead h3{font-size:32px;}
+  .support-card h3{font-size:23px;}
+  .row-title{font-size:20px;}
   .section-head{flex-direction:column;align-items:flex-start;gap:var(--s4);}
   .detail-panel{width:100%;border-left:none;padding:var(--s4) var(--s4) var(--s7);}
 }
@@ -606,7 +685,9 @@ body::before{
   .hero h1{font-size:clamp(38px,11vw,58px);}
   .lead-figure img{height:220px;}
   .lead-body{padding:var(--s4);}
-  .lead h3{font-size:24px;}
+  .lead h3{font-size:27px;}
+  .support-card h3{font-size:21px;}
+  .row-title{font-size:19px;}
   .meta-row{grid-template-columns:88px 1fr;}
   .date-slip{flex:0 0 78vw;}
   .stat-grid{grid-template-columns:1fr 1fr;}
@@ -735,7 +816,7 @@ body::before{
         <div class="sh-left">
           <span class="sh-num">01</span>
           <div>
-            <div class="sh-eyebrow mono">BRIEFING FEED / 今日简报</div>
+            <div class="sh-eyebrow mono">BRIEFING FEED / 今日简报 · 点击标题查看要点</div>
             <h2 id="feedTitle">今日教育热点</h2>
           </div>
         </div>
