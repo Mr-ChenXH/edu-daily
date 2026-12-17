@@ -127,7 +127,8 @@ STAGE_CORE = re.compile(
 
 # 地市教育局官网常见的非新闻条目（招标、招聘、公示等），一律丢弃
 NOISE_RE = re.compile(r"招标|中标|采购|询价|招聘|招考|面试|体检|公示|名单|成绩查询|"
-                      r"竞争性磋商|废标|流标|成交公告|结果公告|信访|值班表")
+                      r"竞争性磋商|废标|流标|成交公告|结果公告|信访|值班表|"
+                      r"评议结果|获奖结果|批复|拟招生|年检结论")
 
 STATIC_FEEDS = [
     ("新华网·教育", "http://rss.xinhuanet.com/rss/edu.xml"),
@@ -142,6 +143,16 @@ LOCAL_SOURCES = [
         "link_re": r"/art/\d{4}/\d{1,2}/\d{1,2}/[^\"']+?\.html",
         "max": 30,
         "local": True,
+    },
+    {
+        # 省厅政策文件库：通知、意见、办法原文，是“政策解读”的另一半
+        "name": "江苏省教育厅·政策文件",
+        "url": "https://jyt.jiangsu.gov.cn/col/col58320/index.html",
+        "base": "https://jyt.jiangsu.gov.cn",
+        "link_re": r"/art/\d{4}/\d{1,2}/\d{1,2}/[^\"']+?\.html",
+        "max": 10,
+        "local": True,
+        "meta": True,
     },
     {
         "name": "江苏教育新闻网",
@@ -292,6 +303,22 @@ NATIONAL_SOURCES = [
         "url": "http://www.moe.gov.cn/jyb_xwfb/s5147/",
         "base": "http://www.moe.gov.cn/jyb_xwfb/s5147/",
         "link_re": r"t\d{8}_\d+\.html",
+    },
+    {
+        # 政策解读：以“负责人答记者问”“政策问答”为主，是政策和落地之间那层解释
+        "name": "教育部·政策解读",
+        "url": "http://www.moe.gov.cn/jyb_xwfb/s271/",
+        "base": "http://www.moe.gov.cn/jyb_xwfb/s271/",
+        "link_re": r"t\d{8}_\d+\.html",
+        "max": 8,
+    },
+    {
+        # 政策文件原文：和上面的解读成对出现，读解读时能顺手看到原文
+        "name": "教育部·政策文件",
+        "url": "http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/",
+        "base": "http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/",
+        "link_re": r"t\d{8}_\d+\.html",
+        "max": 10,
     },
     {
         "name": "中国教育新闻网",
@@ -603,6 +630,9 @@ def stage_ok(title, desc):
 
 def classify(title, desc):
     blob = title + " " + clean_text(desc)
+    # 解读类稿件优先归到“教育政策”：答记者问、政策问答、发布会实录讲的都是政策本身
+    if re.search(r"答记者问|政策解读|解读[:：]|政策问答|新闻发布会|文字实录|负责人就", blob):
+        return "教育政策"
     for cat, pattern in CATEGORY_RULES:
         if re.search(pattern, blob):
             return cat
