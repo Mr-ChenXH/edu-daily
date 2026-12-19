@@ -1310,7 +1310,7 @@ GOOGLE_REDIRECT_HOSTS = ("news.google.com", "google.com/rss", "googleusercontent
 # 额外拉黑的站点：这些域名在部分国内网络下打不开（例如校园网/CERNET 出口被限），
 # 用环境变量 BLOCK_HOSTS 覆盖，逗号分隔；设成空字符串即不拉黑任何站点。
 BLOCK_HOSTS = tuple(h.strip().lower() for h in
-                    os.environ.get("BLOCK_HOSTS", "www.jyb.cn").split(",") if h.strip())
+                    os.environ.get("BLOCK_HOSTS", "").split(",") if h.strip())
 
 
 class _LinkChecker(object):
