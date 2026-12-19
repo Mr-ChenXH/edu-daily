@@ -125,7 +125,7 @@ def main():
     env = dict(os.environ)
     env.update({"USE_GOOGLE_NEWS": "0", "USE_BAIDU_NEWS": "0",
                 "USE_WEIBO": "0", "VERIFY_LINKS": "1",
-                "BLOCK_HOSTS": "www.jyb.cn",
+                "BLOCK_HOSTS": "",
                 "PYTHONIOENCODING": "utf-8"})
     started = time.time()
     proc = subprocess.run([PYTHON, "crawler.py", "--out-dir", "."],
