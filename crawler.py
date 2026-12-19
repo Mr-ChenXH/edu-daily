@@ -326,20 +326,25 @@ NATIONAL_SOURCES = [
         "base": "http://www.jyb.cn",
         "link_re": r"t\d{8}_\d+\.html",
         "max": 20,
+        "cn_only": True,
     },
     {
+        # 中国教育报旗下的学前教育频道
         "name": "中教网·学前教育",
         "url": "http://www.jyb.cn/rmtlistxqjy/",
         "base": "http://www.jyb.cn",
         "link_re": r"t\d{8}_\d+\.html",
         "max": 15,
+        "cn_only": True,
     },
     {
+        # 中国教育报旗下的基础教育频道
         "name": "中教网·基础教育",
         "url": "http://www.jyb.cn/rmtlistjcjy/",
         "base": "http://www.jyb.cn",
         "link_re": r"t\d{8}_\d+\.html",
         "max": 20,
+        "cn_only": True,
     },
     {
         "name": "江苏教育新闻网·要闻",
@@ -1078,8 +1083,14 @@ def fetch_national_sources():
     if not USE_NATIONAL_SOURCES:
         return raw, stats
     anchor_re = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
+    # 中国教育新闻网/中教网这类站点只有国内网络能连上，
+    # 在 GitHub 海外 runner 上必然超时，直接跳过，省下每次十几秒的等待
+    overseas = os.environ.get("GITHUB_ACTIONS", "").lower() == "true"
     for src in NATIONAL_SOURCES:
         got = 0
+        if src.get("cn_only") and overseas:
+            stats.append("  [--] %-24s 跳过（仅国内网络可访问）" % src["name"])
+            continue
         try:
             page, _ = http_get(src["url"], headers={"User-Agent": UA})
         except Exception as e:  # noqa: BLE001
