@@ -180,6 +180,16 @@ LOCAL_SOURCES = [
         # 链接不带日期，需要进正文页取发布时间
         "meta": True,
         "assume_basic": True,
+        "local": True,
+    },
+    {
+        # 扬中教育信息网的“全部资讯”列表：一页 20 条，日期就写在链接后面的 time 标签里
+        "name": "扬中教育·资讯",
+        "url": "http://edu.yz.gov.cn/allStation/yzedu/www_yzedu_net/news",
+        "base": "http://edu.yz.gov.cn",
+        "link_re": r"/allStation/yzedu/www_yzedu_net/article\?id=\d+",
+        "max": 20,
+        "date_nearby": True,
         "assume_basic": True,
         "local": True,
     },
@@ -1162,6 +1172,15 @@ def fetch_local_sources():
             seen.add(link)
             pub_final = date_from_url(link) or ""
             desc, img = "", ""
+            if not pub_final and src.get("date_nearby"):
+                # 有些站点把发布日期放在链接后面的 <time datetime="..."> 里，
+                # 直接就地取，比逐条进正文页快得多
+                tail = page[m.end(): m.end() + 500]
+                dm = re.search(r'<time[^>]*datetime="(20\d{2})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?', tail, re.I)
+                if dm:
+                    hh = dm.group(4) or "00"
+                    mm = dm.group(5) or "00"
+                    pub_final = "%s-%s-%s %s:%s" % (dm.group(1), dm.group(2), dm.group(3), hh, mm)
             if src.get("meta"):
                 # 这类站点链接里没有日期，只能进正文页取发布时间；
                 # 取不到就丢弃，否则会被算成“今天”，污染当日归档
