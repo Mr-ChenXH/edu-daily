@@ -100,8 +100,6 @@ QUERIES = ["幼儿园", "学前教育", "免费学前教育", "安吉游戏", "�
 # 江苏聚焦关键词
 REGION_QUERIES = ["江苏 学前教育", "江苏 幼儿园", "江苏 义务教育", "江苏 基础教育",
                   "南京 幼儿园", "苏州 小学", "江苏 课后服务"]
-# 微信公众号检索专用：直接按公众号名/本地词搜，抓到的稿子归到该账号名下
-WECHAT_QUERIES = ["扬中教育", "扬中 幼儿园", "扬中 小学"]
 
 REGION_NAME = "江苏"
 REGION_RE = re.compile(
@@ -962,7 +960,7 @@ def fetch_wechat():
     raw, stats = [], []
     if not USE_WECHAT:
         return raw, stats
-    queries = WECHAT_QUERIES + QUERIES[:3] + REGION_QUERIES[:2]
+    queries = QUERIES[:3] + REGION_QUERIES[:2]
     for q in queries:
         got = 0
         page = ""
